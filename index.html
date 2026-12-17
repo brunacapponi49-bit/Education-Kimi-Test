@@ -70,7 +70,7 @@ body::after{
   display:flex;align-items:center;gap:12px;
   padding:10px 14px;border-radius:14px;
   color:var(--muted);text-decoration:none;font-size:.92rem;font-weight:500;
-  border:1px solid transparent;position:relative;
+  border:1px solid transparent;position:relative;cursor:pointer;
   transition:.25s;
 }
 .nav a svg{width:21px;height:21px;flex:none;stroke-width:1.8}
@@ -142,6 +142,14 @@ body::after{
 .avatar{width:46px;height:46px;border-radius:50%;overflow:hidden;border:2px solid var(--cyan);
   box-shadow:0 0 14px rgba(34,211,238,.55);flex:none;cursor:pointer}
 .avatar img{width:100%;height:100%;object-fit:cover}
+/* ===================== VISTAS (SPA) ===================== */
+.view{display:none}
+.view.active{display:block;animation:fadeIn .38s ease both}
+@keyframes fadeIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.page-head{display:flex;align-items:center;gap:14px;padding:4px 4px 20px;flex-wrap:wrap}
+.page-head .head-icon{width:56px;height:56px;border-radius:16px}
+.page-head h2{font-size:clamp(1.5rem,2.6vw,2.1rem);font-weight:800;text-shadow:0 0 22px rgba(168,85,247,.55)}
+.page-head small{display:block;color:var(--muted);font-size:.85rem;font-weight:500}
 /* ===================== GRID & CARDS ===================== */
 .grid{display:grid;grid-template-columns:1.55fr 1fr;gap:20px}
 .card{
@@ -170,6 +178,10 @@ body::after{
 .pill::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green)}
 .pill.purple{background:rgba(168,85,247,.18);border-color:rgba(168,85,247,.6);color:#e9d5ff}
 .pill.purple::before{background:var(--purple);box-shadow:0 0 8px var(--purple)}
+.pill.pink{background:rgba(244,114,182,.16);border-color:rgba(244,114,182,.6);color:#fbcfe8}
+.pill.pink::before{background:var(--pink);box-shadow:0 0 8px var(--pink)}
+.pill.amber{background:rgba(251,191,36,.14);border-color:rgba(251,191,36,.55);color:#fde68a}
+.pill.amber::before{background:var(--amber);box-shadow:0 0 8px var(--amber)}
 /* ---- HERO ---- */
 .hero{min-height:360px;display:flex;flex-direction:column}
 .hero-img{
@@ -199,7 +211,7 @@ body::after{
   display:flex;flex-direction:column;gap:8px;cursor:pointer;
   border:1px solid rgba(255,255,255,.22);
   box-shadow:0 8px 22px rgba(0,0,0,.4), inset 0 0 22px rgba(255,255,255,.10);
-  transition:.25s;color:#fff;text-align:left;
+  transition:.25s;color:#fff;text-align:left;font-family:inherit;
 }
 .q-card:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(0,0,0,.55), inset 0 0 26px rgba(255,255,255,.16)}
 .q-card svg{width:30px;height:30px}
@@ -210,7 +222,7 @@ body::after{
 .g-green{background:linear-gradient(150deg,#34d399,#065f46)}
 .g-pink{background:linear-gradient(150deg,#f472b6,#9d174d)}
 .g-amber{background:linear-gradient(150deg,#fbbf24,#b45309)}
-/* ---- FINANZAS ---- */
+/* ---- FINANZAS (resumen inicio) ---- */
 .fin-body{padding:10px 18px 16px;display:flex;flex-direction:column;gap:12px}
 .fin-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .fin-box{
@@ -238,7 +250,7 @@ body::after{
 }
 .fin-btns button:hover{border-color:var(--border);box-shadow:0 0 14px rgba(168,85,247,.35)}
 .fin-btns svg{width:21px;height:21px;color:var(--amber)}
-/* ---- TUTOR IA ---- */
+/* ---- TUTOR IA (resumen inicio) ---- */
 .tutor{display:grid;grid-template-columns:250px 1fr;min-height:270px}
 .tutor-img{width:100%;height:100%;object-fit:cover;object-position:center;
   -webkit-mask-image:linear-gradient(90deg,#000 62%,transparent);
@@ -278,7 +290,7 @@ body::after{
   box-shadow:0 0 18px rgba(168,85,247,.55);transition:.25s;
 }
 .btn-primary:hover{box-shadow:0 0 28px rgba(168,85,247,.85);transform:translateY(-2px)}
-/* ---- ORÁCULO ---- */
+/* ---- ORÁCULO (resumen inicio) ---- */
 .or-body{display:grid;grid-template-columns:1fr 1.05fr;gap:12px;padding:6px 18px 14px}
 .or-ball{width:100%;height:210px;object-fit:cover;border-radius:16px;border:1px solid var(--border-soft);
   box-shadow:0 0 24px rgba(168,85,247,.35)}
@@ -310,7 +322,7 @@ body::after{
   box-shadow:0 0 14px rgba(236,114,182,.6);
 }
 .send svg{width:17px;height:17px}
-/* ---- BIENESTAR ---- */
+/* ---- BIENESTAR (resumen inicio) ---- */
 .well{min-height:300px;display:flex}
 .well-img{
   position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left center;opacity:.95;
@@ -342,7 +354,7 @@ body::after{
 .well-mente .zona svg{width:22px;height:22px}
 .well-mente .zona b{font-size:.92rem}
 .well-mente .zona span{display:block;font-size:.72rem;opacity:.9}
-/* ---- LUMI ---- */
+/* ---- LUMI (resumen inicio) ---- */
 .lumi-body{display:grid;grid-template-columns:200px 1fr;gap:14px;padding:4px 18px 18px}
 .lumi-img{width:100%;height:250px;object-fit:cover;object-position:center top;border-radius:16px;
   border:1px solid var(--border-soft);box-shadow:0 0 22px rgba(236,72,153,.3)}
@@ -375,6 +387,171 @@ body::after{
   position:fixed;inset:0;background:rgba(3,0,15,.7);z-index:45;opacity:0;pointer-events:none;transition:.3s;
 }
 .overlay.show{opacity:1;pointer-events:auto}
+
+/* ===================== VISTA COMPLETA: BIENESTAR ===================== */
+.bien-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:20px;align-items:stretch}
+.bien-scene{position:relative;min-height:520px}
+.bien-scene > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:calc(var(--radius) - 6px)}
+.consejo{
+  position:absolute;left:16px;right:16px;bottom:16px;display:flex;gap:14px;align-items:center;
+  padding:15px 18px;border-radius:18px;
+  background:rgba(10,5,35,.82);border:1px solid var(--border);backdrop-filter:blur(10px);
+}
+.consejo img{width:54px;height:54px;border-radius:14px;object-fit:cover;flex:none;border:1px solid var(--border-soft)}
+.consejo h4{font-size:.92rem;margin-bottom:3px}
+.consejo p{font-size:.88rem;line-height:1.45;color:#efe9ff}
+.consejo .next{
+  margin-left:auto;width:38px;height:38px;border-radius:50%;flex:none;cursor:pointer;
+  background:linear-gradient(135deg,var(--pink),var(--purple-deep));border:none;color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 0 14px rgba(236,114,182,.55);
+}
+.consejo .next svg{width:17px;height:17px}
+.bien-right{display:flex;flex-direction:column;gap:14px}
+.estado{padding:14px 16px}
+.estado .row{display:flex;align-items:center;gap:12px;padding:10px 4px;border-bottom:1px dashed var(--border-soft)}
+.estado .row:last-of-type{border-bottom:none}
+.estado .e-ico{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.25rem;flex:none;border:1px solid rgba(255,255,255,.22)}
+.estado label{font-size:.9rem;font-weight:700;width:74px}
+.estado input[type=range]{flex:1;accent-color:var(--purple);cursor:pointer}
+.estado .val{width:46px;text-align:right;font-weight:800;font-size:1rem}
+.zona-btn{
+  display:flex;align-items:center;gap:14px;width:100%;padding:15px 18px;border-radius:18px;
+  border:1px solid var(--border);cursor:pointer;color:#fff;font-family:inherit;text-align:left;
+  background:rgba(30,14,80,.6);transition:.25s;
+}
+.zona-btn:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.5);border-color:var(--purple)}
+.zona-btn .z-ico{width:48px;height:48px;border-radius:13px;display:flex;align-items:center;justify-content:center;flex:none}
+.zona-btn .z-ico svg{width:24px;height:24px;color:#fff}
+.zona-btn b{font-size:1.02rem;display:block}
+.zona-btn span{font-size:.78rem;color:var(--muted)}
+.zona-btn > svg{width:20px;height:20px;margin-left:auto;color:var(--muted)}
+/* ===================== VISTA COMPLETA: LUMI ===================== */
+.lumi-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:20px;align-items:stretch}
+.lumi-photo{position:relative;min-height:520px}
+.lumi-photo > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:calc(var(--radius) - 6px)}
+.lumi-photo .tag{
+  position:absolute;left:16px;bottom:16px;padding:8px 20px;border-radius:999px;
+  background:rgba(10,5,35,.82);border:1px solid var(--border);font-weight:700;font-size:.88rem;
+}
+.lumi-chat{display:flex;flex-direction:column;gap:12px}
+.msg{max-width:88%;padding:12px 16px;border-radius:18px;font-size:.92rem;line-height:1.5;animation:fadeIn .3s ease}
+.msg.lumi{background:rgba(76,29,149,.55);border:1px solid var(--border);align-self:flex-start;border-bottom-left-radius:6px}
+.msg.user{background:linear-gradient(90deg,var(--purple),var(--purple-deep));align-self:flex-end;border-bottom-right-radius:6px}
+.lumi-opts{display:flex;flex-direction:column;gap:9px}
+.opt-btn{
+  display:flex;align-items:center;gap:12px;padding:13px 16px;border-radius:15px;cursor:pointer;
+  background:rgba(30,14,80,.6);border:1px solid var(--border-soft);
+  color:#efe9ff;font-family:inherit;font-size:.9rem;font-weight:600;transition:.25s;text-align:left;
+}
+.opt-btn:hover{border-color:var(--border);transform:translateX(5px)}
+.opt-btn svg{width:20px;height:20px;flex:none;color:var(--cyan)}
+.opt-btn:nth-child(2) svg{color:var(--pink)}
+.opt-btn:nth-child(3) svg{color:var(--green)}
+.opt-btn:nth-child(4) svg{color:var(--amber)}
+.opt-btn:nth-child(5) svg{color:var(--purple)}
+/* ===================== VISTA COMPLETA: TUTOR IA ===================== */
+.tutor-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:20px;align-items:stretch}
+.tutor-photo{position:relative;min-height:520px}
+.tutor-photo > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:calc(var(--radius) - 6px)}
+.tutor-benef{
+  position:absolute;left:16px;right:16px;bottom:16px;padding:15px 18px;border-radius:18px;
+  background:rgba(10,5,35,.84);border:1px solid var(--border);backdrop-filter:blur(10px);
+}
+.tutor-benef h4{font-size:.95rem;margin-bottom:8px}
+.tutor-benef ul{list-style:none}
+.tutor-benef li{display:flex;gap:9px;align-items:center;font-size:.84rem;color:#e5ddff;padding:3px 0}
+.tutor-benef li svg{width:16px;height:16px;color:var(--green);flex:none}
+.tema-chip{
+  display:flex;align-items:center;gap:12px;width:100%;padding:13px 16px;border-radius:14px;cursor:pointer;
+  background:rgba(30,14,80,.6);border:1px solid var(--border-soft);
+  color:#efe9ff;font-family:inherit;font-size:.9rem;font-weight:600;transition:.25s;text-align:left;
+}
+.tema-chip:hover{border-color:var(--border);transform:translateX(5px)}
+.tema-chip svg{width:18px;height:18px;color:var(--amber);margin-left:auto}
+.tutor-chat-panel{display:none;flex-direction:column;gap:10px;max-height:260px;overflow-y:auto;padding:6px 4px;scrollbar-width:thin}
+.tutor-chat-panel.show{display:flex}
+/* ===================== VISTA COMPLETA: ORÁCULO ===================== */
+.orac-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
+.orac-photo{position:relative;min-height:520px}
+.orac-photo > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:calc(var(--radius) - 6px)}
+.orac-photo .label{
+  position:absolute;left:50%;transform:translateX(-50%);bottom:18px;padding:8px 24px;border-radius:999px;
+  background:rgba(10,5,35,.84);border:1px solid var(--border);font-weight:700;
+}
+.orac-list{display:flex;flex-direction:column;gap:11px}
+.orac-btn{
+  display:flex;align-items:center;gap:14px;width:100%;padding:15px 18px;border-radius:17px;cursor:pointer;
+  background:rgba(30,14,80,.6);border:1px solid var(--border-soft);
+  color:#efe9ff;font-family:inherit;text-align:left;transition:.25s;
+}
+.orac-btn:hover{border-color:var(--border);transform:translateX(5px);box-shadow:0 0 16px rgba(168,85,247,.3)}
+.orac-btn .o-ico{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;flex:none;border:1px solid rgba(255,255,255,.22)}
+.orac-btn .o-ico svg{width:23px;height:23px;color:#fff}
+.orac-btn b{font-size:.98rem;display:block}
+.orac-btn span{font-size:.76rem;color:var(--muted)}
+.orac-result{
+  display:none;margin-top:14px;padding:16px 18px;border-radius:18px;
+  background:rgba(10,5,35,.72);border:1px solid var(--border);
+}
+.orac-result.show{display:block;animation:fadeIn .3s ease}
+.orac-result h4{margin-bottom:8px;font-size:1rem}
+.orac-result p{font-size:.9rem;color:#e5ddff;line-height:1.55}
+.orac-quote{
+  margin-top:18px;padding:18px 22px;border-radius:18px;
+  background:rgba(76,29,149,.4);border:1px solid var(--border);
+  text-align:center;font-size:1.02rem;font-style:italic;color:#f4efff;
+}
+.orac-quote small{display:block;margin-top:6px;font-style:normal;color:var(--muted);font-size:.78rem}
+/* ===================== VISTA COMPLETA: FINANZAS MAX ===================== */
+.finmax-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:16px}
+.fin-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:10px 18px 0}
+.fin-tabs button{
+  display:flex;flex-direction:column;align-items:center;gap:7px;
+  padding:12px 6px;border-radius:15px;cursor:pointer;color:#e9e2ff;
+  background:rgba(10,5,35,.6);border:1px solid var(--border-soft);
+  font-family:inherit;font-size:.78rem;font-weight:600;transition:.25s;
+}
+.fin-tabs button:hover{border-color:var(--border)}
+.fin-tabs button.on{
+  background:linear-gradient(150deg,rgba(168,85,247,.55),rgba(124,58,237,.4));
+  border-color:var(--purple);box-shadow:0 0 16px rgba(168,85,247,.4);color:#fff;
+}
+.fin-tabs svg{width:21px;height:21px;color:var(--amber)}
+.tab-panel{display:none;margin:0 18px 18px;padding:16px;border-radius:16px;background:rgba(10,5,35,.6);border:1px solid var(--border-soft)}
+.tab-panel.show{display:block;animation:fadeIn .3s ease}
+.tab-panel h4{font-size:.95rem;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.tab-panel h4 svg{width:17px;height:17px;color:var(--cyan)}
+.exp-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 4px;border-bottom:1px dashed var(--border-soft);font-size:.88rem}
+.exp-item:last-child{border-bottom:none}
+.exp-item b{color:var(--amber)}
+.add-row{display:flex;gap:8px;margin-top:12px}
+.add-row input{
+  flex:1;background:rgba(30,14,80,.6);border:1px solid var(--border-soft);border-radius:12px;
+  padding:10px 14px;color:#fff;font-family:inherit;font-size:.85rem;outline:none;
+}
+.add-row input:focus{border-color:var(--border)}
+.add-btn{
+  padding:10px 18px;border-radius:12px;border:none;cursor:pointer;
+  background:linear-gradient(90deg,var(--purple),var(--purple-deep));color:#fff;
+  font-family:inherit;font-size:.85rem;font-weight:800;
+  box-shadow:0 0 14px rgba(168,85,247,.5);
+}
+.pbar{height:9px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;margin:6px 0 10px}
+.pbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--cyan),var(--green));box-shadow:0 0 10px var(--green);transition:width .4s ease}
+.meta-row{display:flex;align-items:center;gap:10px;padding:8px 4px;font-size:.88rem}
+.meta-row input{accent-color:var(--green);width:18px;height:18px;cursor:pointer}
+.meta-row.done span{text-decoration:line-through;color:var(--muted)}
+.meta-row svg{width:16px;height:16px;color:var(--muted);margin-left:auto;cursor:pointer}
+.meta-row svg:hover{color:#f43f5e}
+.finmax-foot{margin:4px 18px 18px}
+.finmax-foot .btn-lumi{border-radius:999px}
+/* ===================== VISTAS PLACEHOLDER ===================== */
+.ph-card{max-width:760px;margin:40px auto;text-align:center;padding:50px 30px}
+.ph-card .head-icon{width:70px;height:70px;border-radius:20px;margin:0 auto 18px}
+.ph-card .head-icon svg{width:34px;height:34px}
+.ph-card h2{font-size:1.5rem;font-weight:800;margin-bottom:8px}
+.ph-card p{color:var(--muted);font-size:.95rem;line-height:1.6;max-width:480px;margin:0 auto 22px}
 /* ===================== RESPONSIVE ===================== */
 @media (max-width:1250px){
   .grid{grid-template-columns:1.4fr 1fr;gap:16px}
@@ -388,6 +565,8 @@ body::after{
   .menu-btn{display:inline-flex}
   .grid{grid-template-columns:1fr}
   .hero-img{width:62%}
+  .bien-grid,.lumi-grid,.tutor-grid,.orac-grid,.finmax-grid{grid-template-columns:1fr}
+  .bien-scene,.lumi-photo,.tutor-photo,.orac-photo{min-height:380px}
 }
 @media (max-width:720px){
   .topbar{gap:10px;padding-bottom:12px}
@@ -416,6 +595,8 @@ body::after{
   .lumi-body{grid-template-columns:1fr;padding:4px 14px 14px}
   .lumi-img{height:230px}
   .brand h1{font-size:1.2rem}
+  .fin-tabs{grid-template-columns:repeat(2,1fr)}
+  .page-head .head-icon{width:48px;height:48px}
 }
 </style>
 </head>
@@ -426,23 +607,24 @@ body::after{
 <!-- ============ SIDEBAR ============ -->
 <aside class="sidebar" id="sidebar">
   <div class="brand">
-    <img src="assets/logo.png" alt="Education">
+    <img src="assets/logo.png" alt="Education" onerror="this.style.display='none'">
     <div><h1>Education</h1><small>Tu acompañamiento estudiantil</small></div>
   </div>
   <nav class="nav">
-<a href="#" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-6h6v6"/></svg><span>Inicio</span></a>
-<a href="#" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-5.5 8-5.5s6.5 1.5 8 5.5"/></svg><span>Mi perfil</span></a>
-<a href="#" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg><span>Mi vida académica</span></a>
-<a href="#" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><span>Oráculo académico</span></a>
-<a href="#" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg><span>Aprendizaje</span></a>
-<a href="#" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V4M8 4h8"/><circle cx="9" cy="13" r="1" fill="currentColor"/><circle cx="15" cy="13" r="1" fill="currentColor"/><path d="M9 17h6"/></svg><span>Tutor IA</span></a>
-<a href="#" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round"><path d="M12 21C7 16.5 3 13 3 8.7 3 5.8 5.2 4 7.5 4c1.7 0 3.2.9 4.5 2.6C13.3 4.9 14.8 4 16.5 4 18.8 4 21 5.8 21 8.7c0 4.3-4 7.8-9 12.3z"/></svg><span>Bienestar</span></a>
-<a href="#" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="2"/><rect x="17" y="14" width="4" height="6" rx="2"/></svg><span>Centro de apoyo</span></a>
-<a href="#" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.5c-.7-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 2.9 6 1.4 6 4.3 0 1.3-1.3 2.2-3 2.2-1.3 0-2.3-.5-3-1.5"/></svg><span>Finanzas MAX</span></a>
-<a href="#" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span>Alertas</span><span class="badge">3</span></a>
-<a href="#" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-2 7 5.5-3 5.5 3-2-7"/></svg><span>Habilidades</span></a>
-<a href="#" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4a2 2 0 0 1 6 0"/><path d="M9 10h6M9 14h6M9 18h4"/></svg><span>Diagnóstico</span></a>
-<a href="#" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9 10h.01M15 10h.01M9 14h.01M15 14h.01M9 18h.01M15 18h.01"/></svg><span>Institucional</span></a>
+<a data-view="view-inicio" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-6h6v6"/></svg><span>Inicio</span></a>
+<a data-view="view-perfil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-5.5 8-5.5s6.5 1.5 8 5.5"/></svg><span>Mi perfil</span></a>
+<a data-view="view-vida"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg><span>Mi vida académica</span></a>
+<a data-view="view-oraculo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><span>Oráculo académico</span></a>
+<a data-view="view-aprendizaje"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg><span>Aprendizaje</span></a>
+<a data-view="view-tutor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V4M8 4h8"/><circle cx="9" cy="13" r="1" fill="currentColor"/><circle cx="15" cy="13" r="1" fill="currentColor"/><path d="M9 17h6"/></svg><span>Tutor IA</span></a>
+<a data-view="view-bienestar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round"><path d="M12 21C7 16.5 3 13 3 8.7 3 5.8 5.2 4 7.5 4c1.7 0 3.2.9 4.5 2.6C13.3 4.9 14.8 4 16.5 4 18.8 4 21 5.8 21 8.7c0 4.3-4 7.8-9 12.3z"/></svg><span>Bienestar</span></a>
+<a data-view="view-apoyo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="2"/><rect x="17" y="14" width="4" height="6" rx="2"/></svg><span>Centro de apoyo</span></a>
+<a data-view="view-finanzas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.5c-.7-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 2.9 6 1.4 6 4.3 0 1.3-1.3 2.2-3 2.2-1.3 0-2.3-.5-3-1.5"/></svg><span>Finanzas MAX</span></a>
+<a data-view="view-alertas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span>Alertas</span><span class="badge">3</span></a>
+<a data-view="view-habilidades"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-2 7 5.5-3 5.5 3-2-7"/></svg><span>Habilidades</span></a>
+<a data-view="view-diagnostico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4a2 2 0 0 1 6 0"/><path d="M9 10h6M9 14h6M9 18h4"/></svg><span>Diagnóstico</span></a>
+<a data-view="view-institucional"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9 10h.01M15 10h.01M9 14h.01M15 14h.01M9 18h.01M15 18h.01"/></svg><span>Institucional</span></a>
+<a data-view="view-lumi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round"><path d="M12 21C7 16.5 3 13 3 8.7 3 5.8 5.2 4 7.5 4c1.7 0 3.2.9 4.5 2.6C13.3 4.9 14.8 4 16.5 4 18.8 4 21 5.8 21 8.7c0 4.3-4 7.8-9 12.3z"/></svg><span>Lumi</span></a>
   </nav>
   <div class="promo">
     <h3>Tu futuro comienza aquí</h3>
@@ -457,32 +639,34 @@ body::after{
     <button class="menu-btn" id="menuBtn" aria-label="Menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="text" placeholder="Buscar en Education..."></label>
     <div class="top-actions">
-      <button class="icon-btn" aria-label="Notificaciones"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="dot"></span></button>
+      <button class="icon-btn" data-go="view-alertas" aria-label="Notificaciones"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="dot"></span></button>
       <button class="icon-btn" aria-label="Configuración"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87 1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1z"/></svg></button>
-      <div class="avatar"><img src="assets/avatar.png" alt="María"></div>
+      <div class="avatar" data-go="view-perfil"><img src="assets/avatar.png" alt="María" onerror="this.style.display='none'"></div>
     </div>
   </header>
 
+  <!-- ================= VISTA: INICIO ================= -->
+  <section class="view active" id="view-inicio">
   <div class="grid">
 
     <!-- ===== HERO ===== -->
     <section class="card hero">
-      <img class="hero-img" src="assets/hero-girl.png" alt="">
+      <img class="hero-img" src="assets/hero-girl.png" alt="" onerror="this.style.display='none'">
       <div class="hero-body">
         <h2>¡Hola, María! <span class="wave">👋</span></h2>
         <p class="sub">Tu futuro está en tus manos</p>
         <div class="quote">“Grandes logros comienzan con pequeños pasos.”</div>
       </div>
       <div class="quick">
-        <button class="q-card g-purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 4-5 3 3 5-7"/></svg><b>Finanzas MAX</b><span>Gestiona tu economía →</span></button>
-        <button class="q-card g-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18z"/><path d="M12 4a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18z"/><path d="M12 4v14"/></svg><b>Oráculo</b><span>Tu asesor académico →</span></button>
-        <button class="q-card g-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round"><path d="M12 21C7 16.5 3 13 3 8.7 3 5.8 5.2 4 7.5 4c1.7 0 3.2.9 4.5 2.6C13.3 4.9 14.8 4 16.5 4 18.8 4 21 5.8 21 8.7c0 4.3-4 7.8-9 12.3z"/></svg><b>Bienestar</b><span>Cuida tu mente →</span></button>
-        <button class="q-card g-pink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><b>Zona Play</b><span>Aprende jugando →</span></button>
-        <button class="q-card g-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h4M8 10v4"/><circle cx="15.5" cy="11" r=".5" fill="currentColor"/><circle cx="18" cy="13" r=".5" fill="currentColor"/><path d="M17.3 5H6.7a4.7 4.7 0 0 0-4.6 5.6l.9 4.6a2.8 2.8 0 0 0 5 1.2L9 14.5h6l1 1.9a2.8 2.8 0 0 0 5-1.2l.9-4.6A4.7 4.7 0 0 0 17.3 5z"/></svg><b>Zona Mente</b><span>Entrena tu mente →</span></button>
+        <button class="q-card g-purple" data-go="view-finanzas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 4-5 3 3 5-7"/></svg><b>Finanzas MAX</b><span>Gestiona tu economía →</span></button>
+        <button class="q-card g-blue" data-go="view-oraculo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18z"/><path d="M12 4a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18z"/><path d="M12 4v14"/></svg><b>Oráculo</b><span>Tu asesor académico →</span></button>
+        <button class="q-card g-green" data-go="view-bienestar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round"><path d="M12 21C7 16.5 3 13 3 8.7 3 5.8 5.2 4 7.5 4c1.7 0 3.2.9 4.5 2.6C13.3 4.9 14.8 4 16.5 4 18.8 4 21 5.8 21 8.7c0 4.3-4 7.8-9 12.3z"/></svg><b>Bienestar</b><span>Cuida tu mente →</span></button>
+        <button class="q-card g-pink" data-go="view-aprendizaje"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><b>Zona Play</b><span>Aprende jugando →</span></button>
+        <button class="q-card g-amber" data-go="view-bienestar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h4M8 10v4"/><circle cx="15.5" cy="11" r=".5" fill="currentColor"/><circle cx="18" cy="13" r=".5" fill="currentColor"/><path d="M17.3 5H6.7a4.7 4.7 0 0 0-4.6 5.6l.9 4.6a2.8 2.8 0 0 0 5 1.2L9 14.5h6l1 1.9a2.8 2.8 0 0 0 5-1.2l.9-4.6A4.7 4.7 0 0 0 17.3 5z"/></svg><b>Zona Mente</b><span>Entrena tu mente →</span></button>
       </div>
     </section>
 
-    <!-- ===== FINANZAS ===== -->
+    <!-- ===== FINANZAS RESUMEN ===== -->
     <section class="card">
       <div class="card-head">
         <div class="head-icon g-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 4-5 3 3 5-7"/></svg></div>
@@ -524,15 +708,15 @@ body::after{
           </div>
         </div>
         <div class="fin-btns">
-          <button><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M20 7H5a2 2 0 0 1 0-4h13v4"/><path d="M20 7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5"/><circle cx="17" cy="14" r="1.2" fill="currentColor"/></svg> Presupuesto</button>
-          <button><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18l-2.3-1.5L14.4 21l-2.4-1.5L9.6 21l-2.3-1.5L5 21z"/><path d="M9 8h6M9 12h6"/></svg> Gastos</button>
-          <button><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10c1.5 0 2.5 1 2.5 2.5S20.5 15 19 15v2h-2.5l-1.5 2h-6L7.5 17H5a2 2 0 0 1-2-2v-3a6 6 0 0 1 6-6h4a6 6 0 0 1 6 4z"/><path d="M8 10h.01M16 9h.01"/></svg> Ahorros</button>
-          <button><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18"/></svg> Inversiones</button>
+          <button data-go="view-finanzas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M20 7H5a2 2 0 0 1 0-4h13v4"/><path d="M20 7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5"/><circle cx="17" cy="14" r="1.2" fill="currentColor"/></svg> Presupuesto</button>
+          <button data-go="view-finanzas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18l-2.3-1.5L14.4 21l-2.4-1.5L9.6 21l-2.3-1.5L5 21z"/><path d="M9 8h6M9 12h6"/></svg> Gastos</button>
+          <button data-go="view-finanzas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10c1.5 0 2.5 1 2.5 2.5S20.5 15 19 15v2h-2.5l-1.5 2h-6L7.5 17H5a2 2 0 0 1-2-2v-3a6 6 0 0 1 6-6h4a6 6 0 0 1 6 4z"/><path d="M8 10h.01M16 9h.01"/></svg> Ahorros</button>
+          <button data-go="view-finanzas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18"/></svg> Inversiones</button>
         </div>
       </div>
     </section>
 
-    <!-- ===== TUTOR IA ===== -->
+    <!-- ===== TUTOR IA RESUMEN ===== -->
     <section class="card">
       <div class="card-head">
         <div class="head-icon g-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V4M8 4h8"/><circle cx="9" cy="13" r="1" fill="currentColor"/><circle cx="15" cy="13" r="1" fill="currentColor"/><path d="M9 17h6"/></svg></div>
@@ -540,34 +724,34 @@ body::after{
         <span class="pill">✨ Nuevo</span>
       </div>
       <div class="tutor">
-        <img class="tutor-img" src="assets/robot-tutor.png" alt="Tutor IA">
+        <img class="tutor-img" src="assets/robot-tutor.png" alt="Tutor IA" onerror="this.style.display='none'">
         <div class="tutor-right">
           <div class="tutor-ask"><span class="emoji">🙂</span> ¿En qué puedo ayudarte hoy?</div>
           <div class="tutor-actions">
-            <button><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.8.7 1 1.5 1 2.5h6c0-1 .2-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg> Resolver dudas</button>
-            <button><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg> Explicar temas</button>
-            <button><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18l-2.3-1.5L14.4 21l-2.4-1.5L9.6 21l-2.3-1.5L5 21z"/><path d="M9 8h6M9 12h6"/></svg> Crear resúmenes</button>
-            <button><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg> Plan de estudio</button>
+            <button data-go="view-tutor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.8.7 1 1.5 1 2.5h6c0-1 .2-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg> Resolver dudas</button>
+            <button data-go="view-tutor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg> Explicar temas</button>
+            <button data-go="view-tutor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18l-2.3-1.5L14.4 21l-2.4-1.5L9.6 21l-2.3-1.5L5 21z"/><path d="M9 8h6M9 12h6"/></svg> Crear resúmenes</button>
+            <button data-go="view-tutor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg> Plan de estudio</button>
           </div>
           <div class="tutor-foot">
             <span class="chip">✦ Modelos: Gemini</span>
             <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg> Buscar con: Web →</span>
-            <button class="btn-primary">Iniciar chat <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+            <button class="btn-primary" data-go="view-tutor">Iniciar chat <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ===== ORÁCULO ===== -->
+    <!-- ===== ORÁCULO RESUMEN ===== -->
     <section class="card">
       <div class="card-head">
         <div class="head-icon g-purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></div>
         <div><h2>Oráculo Académico</h2><small>Tu asesor inteligente</small></div>
         <span class="pill purple">✦ Modo Pro</span>
-        <button class="icon-btn gear" style="width:38px;height:38px" aria-label="Opciones"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87 1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1z"/></svg></button>
+        <button class="icon-btn gear" style="width:38px;height:38px" data-go="view-oraculo" aria-label="Opciones"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87 1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1z"/></svg></button>
       </div>
       <div class="or-body">
-        <img class="or-ball" src="assets/crystal-ball.png" alt="Oráculo">
+        <img class="or-ball" src="assets/crystal-ball.png" alt="Oráculo" onerror="this.style.display='none'">
         <div class="or-right">
           <div class="or-bubble">Hola, María. ¿En qué puedo ayudarte hoy?</div>
           <h5>Herramientas</h5>
@@ -582,15 +766,15 @@ body::after{
           </div>
           <div class="chat-input">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="text" placeholder="Escribe tu pregunta...">
-            <button class="send" aria-label="Enviar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg></button>
+            <button class="send" data-go="view-oraculo" aria-label="Enviar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg></button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ===== BIENESTAR ===== -->
+    <!-- ===== BIENESTAR RESUMEN ===== -->
     <section class="card well">
-      <img class="well-img" src="assets/bienestar-scene.png" alt="">
+      <img class="well-img" src="assets/bienestar-scene.png" alt="" onerror="this.style.display='none'">
       <div class="well-inner">
         <div class="card-head">
           <div class="head-icon g-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round"><path d="M12 21C7 16.5 3 13 3 8.7 3 5.8 5.2 4 7.5 4c1.7 0 3.2.9 4.5 2.6C13.3 4.9 14.8 4 16.5 4 18.8 4 21 5.8 21 8.7c0 4.3-4 7.8-9 12.3z"/></svg></div>
@@ -607,46 +791,645 @@ body::after{
           <div class="well-caption">Respira, estás haciendo un gran trabajo 💜</div>
           <div class="well-mente">
             <div class="zona"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4c1.5 2.5 1.5 5 0 7-1.5-2-1.5-4.5 0-7z"/><path d="M5 8c2.5.5 4.5 2 5.5 4.5C8 13 6 11.5 5 8zM19 8c-2.5.5-4.5 2-5.5 4.5C16 13 18 11.5 19 8z"/><path d="M12 12c3 .5 5.5 2.5 6.5 6-2 1-4 1-6.5 0-2.5 1-4.5 1-6.5 0 1-3.5 3.5-5.5 6.5-6z"/></svg><div><b>Zona Mente</b><span>Meditación</span></div></div>
-            <button class="btn-primary">Entrar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+            <button class="btn-primary" data-go="view-bienestar">Entrar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ===== LUMI ===== -->
+    <!-- ===== LUMI RESUMEN ===== -->
     <section class="card">
       <div class="card-head">
         <div class="head-icon g-pink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round"><path d="M12 21C7 16.5 3 13 3 8.7 3 5.8 5.2 4 7.5 4c1.7 0 3.2.9 4.5 2.6C13.3 4.9 14.8 4 16.5 4 18.8 4 21 5.8 21 8.7c0 4.3-4 7.8-9 12.3z"/></svg></div>
         <div><h2>Lumi</h2><small>Tu compañera de bienestar</small></div>
         <span class="pill">En línea</span>
-        <button class="icon-btn gear" style="width:38px;height:38px" aria-label="Opciones"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87 1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1z"/></svg></button>
+        <button class="icon-btn gear" style="width:38px;height:38px" data-go="view-lumi" aria-label="Opciones"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87 1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1z"/></svg></button>
       </div>
       <div class="lumi-body">
-        <img class="lumi-img" src="assets/lumi.png" alt="Lumi">
+        <img class="lumi-img" src="assets/lumi.png" alt="Lumi" onerror="this.style.display='none'">
         <div class="lumi-right">
           <div class="lumi-bubble">¡Hola! Soy Lumi 💜<br>Estoy aquí para escucharte, ayudarte y acompañarte siempre.</div>
           <div class="lumi-btns">
-            <button><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg> Llamar</button>
-            <button><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Modo Privado</button>
-            <button><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/></svg> Cambiar Voz</button>
+            <button data-go="view-lumi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg> Llamar</button>
+            <button data-go="view-lumi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Modo Privado</button>
+            <button data-go="view-lumi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/></svg> Cambiar Voz</button>
           </div>
-          <button class="btn-lumi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Hablar con Lumi <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+          <button class="btn-lumi" data-go="view-lumi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Hablar con Lumi <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
         </div>
       </div>
     </section>
 
   </div>
+  </section>
+
+  <!-- ================= VISTA: BIENESTAR ================= -->
+  <section class="view" id="view-bienestar">
+    <div class="page-head">
+      <div class="head-icon g-pink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round"><path d="M12 21C7 16.5 3 13 3 8.7 3 5.8 5.2 4 7.5 4c1.7 0 3.2.9 4.5 2.6C13.3 4.9 14.8 4 16.5 4 18.8 4 21 5.8 21 8.7c0 4.3-4 7.8-9 12.3z"/></svg></div>
+      <div><h2>Bienestar</h2><small>Cuida tu mente, potencia tu vida</small></div>
+      <span class="pill pink">Tu bienestar también importa 💜</span>
+    </div>
+    <div class="bien-grid">
+      <div class="card bien-scene">
+        <img src="assets/bienestar-scene.png" alt="Bienestar" onerror="this.style.display='none'">
+        <div class="consejo">
+          <img src="assets/robot-tutor.png" alt="Lumi" onerror="this.style.display='none'">
+          <div style="flex:1">
+            <h4>Consejos de Lumi</h4>
+            <p id="consejoTxt">Respira profundo, María. Un momento de calma también te hace más fuerte. 💜</p>
+          </div>
+          <button class="next" id="consejoNext" aria-label="Otro consejo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+      <div class="bien-right">
+        <div class="card estado">
+          <div class="card-head" style="padding:10px 6px 8px">
+            <div><h2 style="font-size:1.05rem">Tu estado actual</h2><small>Desliza para registrar cómo te sientes hoy</small></div>
+            <span class="pill" id="bienEstado">Bien 🙂</span>
+          </div>
+          <div class="row">
+            <div class="e-ico g-amber">😊</div>
+            <label>Ánimo</label>
+            <input type="range" min="0" max="5" value="2" data-estado="animo">
+            <div class="val" id="val-animo">2/5</div>
+          </div>
+          <div class="row">
+            <div class="e-ico g-purple">⚡</div>
+            <label>Estrés</label>
+            <input type="range" min="0" max="5" value="4" data-estado="estres">
+            <div class="val" id="val-estres">4/5</div>
+          </div>
+          <div class="row">
+            <div class="e-ico g-blue">🔋</div>
+            <label>Energía</label>
+            <input type="range" min="0" max="5" value="1" data-estado="energia">
+            <div class="val" id="val-energia">1/5</div>
+          </div>
+          <div class="row">
+            <div class="e-ico g-pink">🌙</div>
+            <label>Sueño</label>
+            <input type="range" min="0" max="5" value="1" data-estado="sueno">
+            <div class="val" id="val-sueno">1/5</div>
+          </div>
+        </div>
+        <button class="zona-btn" data-go="view-aprendizaje">
+          <div class="z-ico g-pink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h4M8 10v4"/><circle cx="15.5" cy="11" r=".5" fill="currentColor"/><circle cx="18" cy="13" r=".5" fill="currentColor"/><path d="M17.3 5H6.7a4.7 4.7 0 0 0-4.6 5.6l.9 4.6a2.8 2.8 0 0 0 5 1.2L9 14.5h6l1 1.9a2.8 2.8 0 0 0 5-1.2l.9-4.6A4.7 4.7 0 0 0 17.3 5z"/></svg></div>
+          <div><b>Zona Play</b><span>Juega y relájate</span></div>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
+        <button class="zona-btn" id="zonaMenteBtn">
+          <div class="z-ico g-purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4c1.5 2.5 1.5 5 0 7-1.5-2-1.5-4.5 0-7z"/><path d="M5 8c2.5.5 4.5 2 5.5 4.5C8 13 6 11.5 5 8zM19 8c-2.5.5-4.5 2-5.5 4.5C16 13 18 11.5 19 8z"/><path d="M12 12c3 .5 5.5 2.5 6.5 6-2 1-4 1-6.5 0-2.5 1-4.5 1-6.5 0 1-3.5 3.5-5.5 6.5-6z"/></svg></div>
+          <div><b>Zona Mente</b><span>Entrena tu mente</span></div>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
+        <div class="card estado" id="mentePanel" style="display:none">
+          <div class="card-head" style="padding:10px 6px 8px">
+            <div><h2 style="font-size:1.02rem">Respiración guiada 🌬️</h2><small>3 ciclos para calmar tu mente</small></div>
+          </div>
+          <p style="font-size:.92rem;color:#e5ddff;line-height:1.55;padding:4px 6px 10px" id="menteMsg">Presiona iniciar y sigue el ritmo: inhala 4 segundos, retén 4, exhala 4.</p>
+          <button class="btn-primary" style="margin:0 auto;display:flex" id="menteStart">Iniciar respiración</button>
+        </div>
+        <button class="btn-lumi" data-go="view-lumi">Ver más consejos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= VISTA: LUMI ================= -->
+  <section class="view" id="view-lumi">
+    <div class="page-head">
+      <div class="head-icon g-purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round"><path d="M12 21C7 16.5 3 13 3 8.7 3 5.8 5.2 4 7.5 4c1.7 0 3.2.9 4.5 2.6C13.3 4.9 14.8 4 16.5 4 18.8 4 21 5.8 21 8.7c0 4.3-4 7.8-9 12.3z"/></svg></div>
+      <div><h2>Lumi</h2><small>Tu asistente virtual 24/7</small></div>
+      <span class="pill pink">Siempre contigo 💜</span>
+    </div>
+    <div class="lumi-grid">
+      <div class="card lumi-photo">
+        <img src="assets/lumi.png" alt="Lumi" onerror="this.style.display='none'">
+        <div class="tag">💜 Lumi — En línea</div>
+      </div>
+      <div class="card" style="padding:18px 20px;display:flex;flex-direction:column;gap:14px">
+        <div class="lumi-chat" id="lumiChat">
+          <div class="msg lumi">¡Hola, María! 💜<br>Estoy aquí para ayudarte. ¿Qué quieres hacer hoy?</div>
+        </div>
+        <div class="lumi-opts">
+          <button class="opt-btn" data-lumi="dudas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg> Resolver dudas académicas</button>
+          <button class="opt-btn" data-lumi="bienestar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round"><path d="M12 21C7 16.5 3 13 3 8.7 3 5.8 5.2 4 7.5 4c1.7 0 3.2.9 4.5 2.6C13.3 4.9 14.8 4 16.5 4 18.8 4 21 5.8 21 8.7c0 4.3-4 7.8-9 12.3z"/></svg> Mi bienestar</button>
+          <button class="opt-btn" data-lumi="finanzas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.5c-.7-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 2.9 6 1.4 6 4.3 0 1.3-1.3 2.2-3 2.2-1.3 0-2.3-.5-3-1.5"/></svg> Ayuda con Finanzas MAX</button>
+          <button class="opt-btn" data-lumi="jugar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h4M8 10v4"/><circle cx="15.5" cy="11" r=".5" fill="currentColor"/><circle cx="18" cy="13" r=".5" fill="currentColor"/><path d="M17.3 5H6.7a4.7 4.7 0 0 0-4.6 5.6l.9 4.6a2.8 2.8 0 0 0 5 1.2L9 14.5h6l1 1.9a2.8 2.8 0 0 0 5-1.2l.9-4.6A4.7 4.7 0 0 0 17.3 5z"/></svg> Jugar en Zona Play</button>
+          <button class="opt-btn" data-lumi="conversar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Conversar un rato</button>
+        </div>
+        <div class="chat-input">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/></svg>
+          <input type="text" id="lumiInput" placeholder="Escribe tu mensaje...">
+          <button class="send" id="lumiSend" aria-label="Enviar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= VISTA: TUTOR IA ================= -->
+  <section class="view" id="view-tutor">
+    <div class="page-head">
+      <div class="head-icon g-purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></div>
+      <div><h2>Tutor IA</h2><small>Aprende, pregunta, avanza</small></div>
+      <span class="pill amber">Potenciado con Gemini ⭐</span>
+    </div>
+    <div class="tutor-grid">
+      <div class="card tutor-photo">
+        <img src="assets/robot-tutor.png" alt="Tutor IA" onerror="this.style.display='none'">
+        <div class="tutor-benef">
+          <h4>🎓 Aprende a tu ritmo</h4>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg> Resuelve tus dudas al instante</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg> Recibe explicaciones claras</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg> Crea tu plan de estudio</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card" style="padding:18px 20px;display:flex;flex-direction:column;gap:14px">
+        <div class="msg lumi">¡Hola, María! 👋<br>Soy tu Tutor IA. ¿Qué tema quieres aprender hoy?</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <span class="chip">Chat</span><span class="chip">Explicaciones</span><span class="chip">Resúmen</span><span class="chip">Plan de estudio</span>
+        </div>
+        <button class="tema-chip" data-tema="Matemáticas">📐 Matemáticas <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+        <button class="tema-chip" data-tema="Administración">🗂️ Administración <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+        <button class="tema-chip" data-tema="Finanzas">💰 Finanzas <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+        <button class="tema-chip" data-tema="Estadística">📊 Estadística <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+        <button class="tema-chip" data-tema="Otros temas">✨ Otros temas... <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+        <div class="tutor-chat-panel" id="tutorChat">
+          <div class="msg lumi">Perfecto. Escríbeme tu duda y la resolvemos paso a paso. 📚</div>
+        </div>
+        <div class="chat-input">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="text" id="tutorInput" placeholder="Escribe tu tema o duda...">
+          <button class="send" id="tutorSend" aria-label="Enviar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg></button>
+        </div>
+        <button class="btn-lumi" id="tutorStart">💬 Iniciar conversación <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= VISTA: ORÁCULO ================= -->
+  <section class="view" id="view-oraculo">
+    <div class="page-head">
+      <div class="head-icon g-purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></div>
+      <div><h2>Oráculo Académico</h2><small>Tu guía en el camino del conocimiento</small></div>
+      <span class="pill purple">Conecta con tu futuro ⭐</span>
+    </div>
+    <div class="orac-grid">
+      <div class="card orac-photo">
+        <img src="assets/crystal-ball.png" alt="Oráculo" onerror="this.style.display='none'">
+        <div class="label">✨ Lumi — Oráculo Académico</div>
+      </div>
+      <div class="card" style="padding:18px 20px;display:flex;flex-direction:column">
+        <div class="orac-list">
+          <button class="orac-btn" data-orac="prediccion">
+            <div class="o-ico g-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5z"/><path d="m3 12 9 5 9-5"/></svg></div>
+            <div><b>Predicción Académica</b><span>Conoce tu potencial</span></div>
+          </button>
+          <button class="orac-btn" data-orac="recomendaciones">
+            <div class="o-ico g-pink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></div>
+            <div><b>Recomendaciones</b><span>Personalizadas para ti</span></div>
+          </button>
+          <button class="orac-btn" data-orac="rutas">
+            <div class="o-ico g-purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></div>
+            <div><b>Rutas de Aprendizaje</b><span>Tu camino ideal</span></div>
+          </button>
+          <button class="orac-btn" data-orac="progreso">
+            <div class="o-ico g-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 4-5 3 3 5-7"/></svg></div>
+            <div><b>Análisis de Progreso</b><span>Evalúa tu avance</span></div>
+          </button>
+        </div>
+        <div class="orac-result" id="oracResult">
+          <h4 id="oracTitle"></h4>
+          <p id="oracText"></p>
+        </div>
+        <div class="orac-quote" style="margin-top:auto">“El conocimiento es la clave para alcanzar tus sueños”<small>— Oráculo Académico</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= VISTA: FINANZAS MAX ================= -->
+  <section class="view" id="view-finanzas">
+    <div class="page-head">
+      <div class="head-icon g-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 4-5 3 3 5-7"/></svg></div>
+      <div><h2>Finanzas MAX</h2><small>Tu economía, en tus manos</small></div>
+      <span class="pill">Conectado →</span>
+    </div>
+    <div class="card">
+      <div class="finmax-grid" style="padding:12px 18px 4px">
+        <div class="fin-box">
+          <h4>Mi economía <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></h4>
+          <div class="amount" id="finTotal">Bs. 12.580,50</div>
+          <span class="up">↑ +12.5%</span>
+          <svg class="spark" viewBox="0 0 220 56" preserveAspectRatio="none">
+            <defs><linearGradient id="sg2" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#34d399" stop-opacity=".55"/><stop offset="1" stop-color="#34d399" stop-opacity="0"/>
+            </linearGradient></defs>
+            <path d="M0 44 L20 40 40 46 60 34 80 38 100 26 120 30 140 18 160 22 180 10 200 14 220 4 V56 H0 Z" fill="url(#sg2)"/>
+            <path d="M0 44 L20 40 40 46 60 34 80 38 100 26 120 30 140 18 160 22 180 10 200 14 220 4" fill="none" stroke="#34d399" stroke-width="2.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="fin-box metas">
+          <h4>Mis metas</h4>
+          <span style="font-size:.72rem;color:var(--muted)" id="metasCount">2 de 4 completadas</span>
+          <div class="pbar"><i id="metasBar" style="width:50%"></i></div>
+          <div id="metasList">
+            <div class="meta-row done"><input type="checkbox" checked data-meta><span>Ahorrar para el semestre</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></div>
+            <div class="meta-row done"><input type="checkbox" checked data-meta><span>Comprar mi laptop</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></div>
+            <div class="meta-row"><input type="checkbox" data-meta><span>Viajar en vacaciones</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></div>
+            <div class="meta-row"><input type="checkbox" data-meta><span>Graduarme</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></div>
+          </div>
+        </div>
+        <div class="fin-box" style="display:flex;align-items:center;gap:18px;flex-wrap:wrap">
+          <div>
+            <h4>Dólar BCV</h4>
+            <div class="bcv" id="bcvVal">872,39 Bs.</div>
+            <div class="date" id="bcvDate">Actualizado: 06/12/2026 - 08:32 p.m.</div>
+          </div>
+          <button class="icon-btn" style="margin-left:auto" id="bcvRefresh" aria-label="Actualizar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4M21 3v6h-6"/></svg></button>
+        </div>
+      </div>
+
+      <div class="fin-tabs">
+        <button class="on" data-tab="presupuesto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M20 7H5a2 2 0 0 1 0-4h13v4"/><path d="M20 7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5"/><circle cx="17" cy="14" r="1.2" fill="currentColor"/></svg> Presupuesto</button>
+        <button data-tab="gastos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18l-2.3-1.5L14.4 21l-2.4-1.5L9.6 21l-2.3-1.5L5 21z"/><path d="M9 8h6M9 12h6"/></svg> Gastos</button>
+        <button data-tab="ahorros"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10c1.5 0 2.5 1 2.5 2.5S20.5 15 19 15v2h-2.5l-1.5 2h-6L7.5 17H5a2 2 0 0 1-2-2v-3a6 6 0 0 1 6-6h4a6 6 0 0 1 6 4z"/><path d="M8 10h.01M16 9h.01"/></svg> Ahorros</button>
+        <button data-tab="inversiones"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18"/></svg> Inversiones</button>
+      </div>
+
+      <div class="tab-panel show" id="tab-presupuesto">
+        <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M20 7H5a2 2 0 0 1 0-4h13v4"/><path d="M20 7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5"/><circle cx="17" cy="14" r="1.2" fill="currentColor"/></svg> Tu presupuesto del mes</h4>
+        <div class="exp-item"><span>🍔 Alimentación</span><b>Bs. 350,00 / 500,00</b></div>
+        <div class="pbar"><i style="width:70%"></i></div>
+        <div class="exp-item"><span>🚌 Transporte</span><b>Bs. 120,00 / 200,00</b></div>
+        <div class="pbar"><i style="width:60%"></i></div>
+        <div class="exp-item"><span>📚 Estudios</span><b>Bs. 80,00 / 300,00</b></div>
+        <div class="pbar"><i style="width:27%"></i></div>
+        <div class="exp-item"><span>🎉 Ocio</span><b>Bs. 95,00 / 150,00</b></div>
+        <div class="pbar"><i style="width:63%"></i></div>
+      </div>
+
+      <div class="tab-panel" id="tab-gastos">
+        <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18l-2.3-1.5L14.4 21l-2.4-1.5L9.6 21l-2.3-1.5L5 21z"/><path d="M9 8h6M9 12h6"/></svg> Registro de gastos — Total: <span id="gastosTotal" style="color:var(--amber)">Bs. 45,50</span></h4>
+        <div id="gastosList">
+          <div class="exp-item"><span>🚌 Transporte (guagua)</span><b>Bs. 25,50</b></div>
+          <div class="exp-item"><span>🍩 Merienda universidad</span><b>Bs. 20,00</b></div>
+        </div>
+        <div class="add-row">
+          <input type="text" id="gastoNombre" placeholder="Concepto del gasto...">
+          <input type="number" id="gastoMonto" placeholder="Bs." style="max-width:110px" min="0" step="0.01">
+          <button class="add-btn" id="gastoAdd">Añadir</button>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="tab-ahorros">
+        <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10c1.5 0 2.5 1 2.5 2.5S20.5 15 19 15v2h-2.5l-1.5 2h-6L7.5 17H5a2 2 0 0 1-2-2v-3a6 6 0 0 1 6-6h4a6 6 0 0 1 6 4z"/><path d="M8 10h.01M16 9h.01"/></svg> Tus metas de ahorro</h4>
+        <div id="ahorroList">
+          <div class="exp-item"><span>💻 Laptop nueva</span><b>Bs. 800 / 3.500</b></div>
+          <div class="pbar"><i style="width:23%"></i></div>
+          <div class="exp-item"><span>🏝️ Viaje de vacaciones</span><b>Bs. 150 / 2.000</b></div>
+          <div class="pbar"><i style="width:8%"></i></div>
+        </div>
+        <div class="add-row">
+          <input type="text" id="ahorroNombre" placeholder="Nueva meta de ahorro...">
+          <input type="number" id="ahorroMonto" placeholder="Bs. objetivo" style="max-width:130px" min="0" step="0.01">
+          <button class="add-btn" id="ahorroAdd">Crear meta</button>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="tab-inversiones">
+        <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18"/></svg> Inversiones</h4>
+        <p style="font-size:.9rem;color:var(--muted);line-height:1.6">Próximamente podrás simular inversiones y ver proyectos de rendimiento. Mientras tanto, sigue alimentando tus ahorros. 📈</p>
+      </div>
+
+      <div class="finmax-foot">
+        <button class="btn-lumi" id="finPlan">Planifica hoy, cumple mañana 💪</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PLACEHOLDERS ================= -->
+  <section class="view" id="view-perfil">
+    <div class="card ph-card">
+      <div class="head-icon g-purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-5.5 8-5.5s6.5 1.5 8 5.5"/></svg></div>
+      <h2>Mi perfil</h2>
+      <p>Esta sección está en construcción. Pronto podrás ver y editar tus datos, tu avatar y tus preferencias.</p>
+      <button class="btn-primary" data-go="view-inicio" style="margin:0 auto">Volver al inicio</button>
+    </div>
+  </section>
+  <section class="view" id="view-vida">
+    <div class="card ph-card">
+      <div class="head-icon g-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></div>
+      <h2>Mi vida académica</h2>
+      <p>Esta sección está en construcción. Pronto verás tus materias, notas, índice académico y progreso de carrera.</p>
+      <button class="btn-primary" data-go="view-inicio" style="margin:0 auto">Volver al inicio</button>
+    </div>
+  </section>
+  <section class="view" id="view-aprendizaje">
+    <div class="card ph-card">
+      <div class="head-icon g-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg></div>
+      <h2>Aprendizaje · Zona Play</h2>
+      <p>Esta sección está en construcción. Pronto encontrarás juegos educativos, retos y actividades para aprender jugando.</p>
+      <button class="btn-primary" data-go="view-inicio" style="margin:0 auto">Volver al inicio</button>
+    </div>
+  </section>
+  <section class="view" id="view-apoyo">
+    <div class="card ph-card">
+      <div class="head-icon g-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="2"/><rect x="17" y="14" width="4" height="6" rx="2"/></svg></div>
+      <h2>Centro de apoyo</h2>
+      <p>Esta sección está en construcción. Pronto tendrás acceso a tutoriales, preguntas frecuentes y contacto directo con soporte.</p>
+      <button class="btn-primary" data-go="view-inicio" style="margin:0 auto">Volver al inicio</button>
+    </div>
+  </section>
+  <section class="view" id="view-alertas">
+    <div class="card ph-card">
+      <div class="head-icon g-pink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></div>
+      <h2>Alertas</h2>
+      <p>Esta sección está en construcción. Pronto verás aquí tus notificaciones: entregas próximas, eventos y recordatorios importantes.</p>
+      <button class="btn-primary" data-go="view-inicio" style="margin:0 auto">Volver al inicio</button>
+    </div>
+  </section>
+  <section class="view" id="view-habilidades">
+    <div class="card ph-card">
+      <div class="head-icon g-purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-2 7 5.5-3 5.5 3-2-7"/></svg></div>
+      <h2>Habilidades</h2>
+      <p>Esta sección está en construcción. Pronto podrás evaluar y desarrollar tus habilidades blandas y técnicas.</p>
+      <button class="btn-primary" data-go="view-inicio" style="margin:0 auto">Volver al inicio</button>
+    </div>
+  </section>
+  <section class="view" id="view-diagnostico">
+    <div class="card ph-card">
+      <div class="head-icon g-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4a2 2 0 0 1 6 0"/><path d="M9 10h6M9 14h6M9 18h4"/></svg></div>
+      <h2>Diagnóstico</h2>
+      <p>Esta sección está en construcción. Pronto podrás realizar diagnósticos de nivel y tests de conocimiento por materia.</p>
+      <button class="btn-primary" data-go="view-inicio" style="margin:0 auto">Volver al inicio</button>
+    </div>
+  </section>
+  <section class="view" id="view-institucional">
+    <div class="card ph-card">
+      <div class="head-icon g-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9 10h.01M15 10h.01M9 14h.01M15 14h.01M9 18h.01M15 18h.01"/></svg></div>
+      <h2>Institucional</h2>
+      <p>Esta sección está en construcción. Pronto encontrarás información de tu institución, reglamentos, calendario y trámites.</p>
+      <button class="btn-primary" data-go="view-inicio" style="margin:0 auto">Volver al inicio</button>
+    </div>
+  </section>
+
 </div>
 
 <script>
+// ================= NAVEGACIÓN SPA =================
 const sidebar=document.getElementById('sidebar'),overlay=document.getElementById('overlay');
 document.getElementById('menuBtn').addEventListener('click',()=>{
   sidebar.classList.toggle('open');overlay.classList.toggle('show');
 });
 overlay.addEventListener('click',()=>{sidebar.classList.remove('open');overlay.classList.remove('show');});
-document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',()=>{
+
+function go(view){
+  const link=document.querySelector('.nav a[data-view="'+view+'"]');
+  if(!link) return;
+  document.querySelectorAll('.nav a').forEach(x=>x.classList.remove('active'));
+  link.classList.add('active');
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  const el=document.getElementById(view);
+  if(el) el.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
   sidebar.classList.remove('open');overlay.classList.remove('show');
-}));
+}
+document.querySelectorAll('.nav a[data-view]').forEach(a=>{
+  a.addEventListener('click',e=>{e.preventDefault();go(a.dataset.view);});
+});
+document.querySelectorAll('[data-go]').forEach(b=>{
+  b.addEventListener('click',()=>go(b.dataset.go));
+});
+
+// ================= CONSEJOS DE LUMI =================
+const consejos=[
+  'Respira profundo, María. Un momento de calma también te hace más fuerte. 💜',
+  'Pequeños descansos entre estudio y estudio mejoran tu memoria. ¡Pruébalo hoy! 🌿',
+  'Dormir bien no es perder tiempo: es recargar tu superpoder. 🌙',
+  'Habla con alguien de confianza cuando algo te pese. Compartir alivia. 🤗',
+  'Haz una pausa, toma agua y estira el cuerpo. Tu mente te lo agradece. 💧',
+  'No eres tus notas: eres tu esfuerzo, y eso vale mucho más. ⭐'
+];
+let consejoIdx=0;
+const consejoTxt=document.getElementById('consejoTxt');
+document.getElementById('consejoNext').addEventListener('click',()=>{
+  consejoIdx=(consejoIdx+1)%consejos.length;
+  consejoTxt.textContent=consejos[consejoIdx];
+});
+
+// ================= BIENESTAR: ESTADO =================
+const estadoMsg=document.getElementById('bienEstado');
+function refreshEstado(){
+  const v=id=>parseInt(document.querySelector('[data-estado="'+id+'"]').value,10);
+  document.getElementById('val-animo').textContent=v('animo')+'/5';
+  document.getElementById('val-estres').textContent=v('estres')+'/5';
+  document.getElementById('val-energia').textContent=v('energia')+'/5';
+  document.getElementById('val-sueno').textContent=v('sueno')+'/5';
+  const estres=v('estres'),animo=v('animo'),sueno=v('sueno');
+  if(estres>=4){estadoMsg.textContent='Con estrés 😟';}
+  else if(animo<=2){estadoMsg.textContent='Regular 😕';}
+  else if(sueno<=1){estadoMsg.textContent='Cansada/a 😴';}
+  else{estadoMsg.textContent='Bien 🙂';}
+}
+document.querySelectorAll('[data-estado]').forEach(r=>r.addEventListener('input',refreshEstado));
+
+// ================= ZONA MENTE: RESPIRACIÓN =================
+const mentePanel=document.getElementById('mentePanel');
+document.getElementById('zonaMenteBtn').addEventListener('click',()=>{
+  mentePanel.style.display=mentePanel.style.display==='none'?'block':'none';
+});
+let respirando=false;
+document.getElementById('menteStart').addEventListener('click',function(){
+  if(respirando) return;
+  respirando=true;
+  const msg=document.getElementById('menteMsg');
+  const fases=['Inhala... 🌬️','Retén... ✨','Exhala... 🍃'];
+  let ciclo=0;
+  msg.textContent=fases[0];
+  const iv=setInterval(()=>{
+    ciclo++;
+    if(ciclo>=9){
+      clearInterval(iv);
+      msg.textContent='¡Muy bien! Completaste la sesión. ¿Cómo te sientes? 💜';
+      this.textContent='Iniciar respiración';
+      respirando=false;
+      return;
+    }
+    msg.textContent=fases[ciclo%3];
+  },4000);
+  this.textContent='Respirando...';
+});
+
+// ================= LUMI CHAT =================
+const lumiChat=document.getElementById('lumiChat');
+const lumiInput=document.getElementById('lumiInput');
+const lumiAnswers={
+  dudas:'¡Claro! Cuéntame qué materia te preocupa y lo vemos juntas paso a paso. 📚',
+  bienestar:'Tu bienestar es lo primero. ¿Cómo te sientes hoy? Mientras tanto, prueba la respiración guiada en Bienestar. 🌿',
+  finanzas:'Vamos a ordenar tus finanzas. Revisa la pestaña Gastos en Finanzas MAX y anota todo lo que gastes hoy. 💰',
+  jugar:'¡Me encanta! Ve a Zona Play y retemos la mente un rato. 🎮',
+  conversar:'Siempre estoy aquí para ti. Cuéntame, ¿cómo va tu día? 💜'
+};
+function lumiAdd(text,who){
+  const d=document.createElement('div');
+  d.className='msg '+who;
+  d.textContent=text;
+  lumiChat.appendChild(d);
+  lumiChat.scrollTop=lumiChat.scrollHeight;
+}
+function lumiReply(text){
+  const t=text.toLowerCase();
+  if(t.includes('triste')||t.includes('mal')||t.includes('sola')||t.includes('solo')||t.includes('ansios'))
+    return 'Lamento que te sientas así. Recuerda que es válido tener días difíciles. Estoy contigo, ¿quieres que hablemos de ello? 💜';
+  if(t.includes('examen')||t.includes('prueba')||t.includes('estudiar'))
+    return '¿Tienes examen próximo? Te recomiendo repartir el estudio en sesiones cortas de 25 minutos con descansos. ¿Quieres que te arme un plan? 📖';
+  if(t.includes('dormir')||t.includes('sueño')||t.includes('cansad'))
+    return 'El descanso es clave. Intenta apagar pantallas 30 min antes de dormir y mantén horarios regulares. 🌙';
+  if(t.includes('gracias'))
+    return '¡De nada! Para eso estoy. Siempre a tu lado. 💜';
+  if(t.includes('hola'))
+    return '¡Hola, María! Qué alegría escucharte. ¿En qué te ayudo hoy? 😊';
+  return 'Entendido. Te escucho con atención, cuéntame un poco más y lo resolvemos juntas. 💜';
+}
+function lumiSend(){
+  const t=lumiInput.value.trim();
+  if(!t) return;
+  lumiAdd(t,'user');
+  lumiInput.value='';
+  setTimeout(()=>lumiAdd(lumiReply(t),'lumi'),600);
+}
+document.getElementById('lumiSend').addEventListener('click',lumiSend);
+lumiInput.addEventListener('keydown',e=>{if(e.key==='Enter')lumiSend();});
+document.querySelectorAll('[data-lumi]').forEach(b=>{
+  b.addEventListener('click',()=>{
+    lumiAdd(b.textContent.trim(),'user');
+    setTimeout(()=>lumiAdd(lumiAnswers[b.dataset.lumi],'lumi'),600);
+  });
+});
+
+// ================= TUTOR IA =================
+const tutorChat=document.getElementById('tutorChat');
+const tutorInput=document.getElementById('tutorInput');
+let tutorTema='';
+function tutorAdd(text,who){
+  const d=document.createElement('div');
+  d.className='msg '+who;
+  d.textContent=text;
+  tutorChat.appendChild(d);
+  tutorChat.scrollTop=tutorChat.scrollHeight;
+}
+document.querySelectorAll('[data-tema]').forEach(b=>{
+  b.addEventListener('click',()=>{
+    tutorTema=b.dataset.tema;
+    tutorChat.classList.add('show');
+    tutorAdd('Quiero aprender: '+tutorTema,'user');
+    setTimeout(()=>tutorAdd('¡Excelente elección! '+tutorTema+' es un tema con mucho potencial. ¿Por dónde quieres empezar? Puedo explicarte conceptos, resolver ejercicios contigo o crear un resumen. 🧠','lumi'),500);
+  });
+});
+function tutorSend(){
+  const t=tutorInput.value.trim();
+  if(!t) return;
+  tutorChat.classList.add('show');
+  tutorAdd(t,'user');
+  tutorInput.value='';
+  setTimeout(()=>{
+    const tema=tutorTema?(' en '+tutorTema):'';
+    tutorAdd('Buena pregunta. Vamos por partes: primero identifica lo esencial de tu duda'+tema+', luego lo resolvemos con un ejemplo sencillo. ¿Te parece si empezamos con lo básico? 📚','lumi');
+  },600);
+}
+document.getElementById('tutorSend').addEventListener('click',tutorSend);
+tutorInput.addEventListener('keydown',e=>{if(e.key==='Enter')tutorSend();});
+document.getElementById('tutorStart').addEventListener('click',()=>{
+  tutorChat.classList.add('show');
+  tutorAdd('Conversación iniciada. Selecciona un tema arriba o escríbeme tu duda. 💬','lumi');
+});
+
+// ================= ORÁCULO =================
+const oracData={
+  prediccion:{t:'🔮 Predicción Académica',x:'Con tu constancia actual, proyectamos que cerrarás el semestre con un índice entre 16 y 18 puntos. Tus fortalezas están en materias prácticas; enfócate en reforzar la teoría y llegarás más lejos de lo que imaginas.'},
+  recomendaciones:{t:'⭐ Recomendaciones Personalizadas',x:'1. Dedica 30 minutos diarios a repaso activo.\n2. Usa el Tutor IA para resolver dudas antes de que se acumulen.\n3. Descansa bien la noche antes de cada evaluación.\n4. Revisa Finanzas MAX cada semana para mantener tu economía estable.'},
+  rutas:{t:'🧭 Ruta de Aprendizaje',x:'Tu camino ideal: fundamentos sólidos → práctica constante → evaluación y retroalimentación. Te sugerimos completar primero los temas base de tu trimestre y luego avanzar hacia los temas proyectados del siguiente período.'},
+  progreso:{t:'📈 Análisis de Progreso',x:'Este período muestra un avance del 68% del plan. Vas al día en la mayoría de las materias, con 2 entregas próximas. Mantén este ritmo: la constancia que llevas es tu mejor aliada.'}
+};
+document.querySelectorAll('[data-orac]').forEach(b=>{
+  b.addEventListener('click',()=>{
+    const r=oracData[b.dataset.orac];
+    const box=document.getElementById('oracResult');
+    document.getElementById('oracTitle').textContent=r.t;
+    document.getElementById('oracText').innerText=r.x;
+    box.classList.add('show');
+  });
+});
+
+// ================= FINANZAS MAX =================
+document.querySelectorAll('.fin-tabs button').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('.fin-tabs button').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');
+    document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('show'));
+    const p=document.getElementById('tab-'+b.dataset.tab);
+    if(p) p.classList.add('show');
+  });
+});
+
+let bcv=872.39;
+document.getElementById('bcvRefresh').addEventListener('click',()=>{
+  bcv=bcv+(Math.random()*4-1.5);
+  document.getElementById('bcvVal').textContent=bcv.toFixed(2).replace('.',',')+' Bs.';
+  const n=new Date();
+  const f=n.toLocaleDateString('es-VE',{day:'2-digit',month:'2-digit',year:'numeric'});
+  const h=n.toLocaleTimeString('es-VE',{hour:'2-digit',minute:'2-digit'});
+  document.getElementById('bcvDate').textContent='Actualizado: '+f+' - '+h;
+});
+
+function refreshMetas(){
+  const boxes=document.querySelectorAll('[data-meta]');
+  let done=0;
+  boxes.forEach(c=>{if(c.checked){c.parentElement.classList.add('done');done++;}else{c.parentElement.classList.remove('done');}});
+  document.getElementById('metasCount').textContent=done+' de '+boxes.length+' completadas';
+  document.getElementById('metasBar').style.width=(done/boxes.length*100)+'%';
+}
+document.querySelectorAll('[data-meta]').forEach(c=>c.addEventListener('change',refreshMetas));
+
+let gastosTotal=45.5;
+const gastosList=document.getElementById('gastosList');
+document.getElementById('gastoAdd').addEventListener('click',()=>{
+  const n=document.getElementById('gastoNombre').value.trim();
+  const m=parseFloat(document.getElementById('gastoMonto').value);
+  if(!n||isNaN(m)||m<=0) return;
+  gastosTotal+=m;
+  const row=document.createElement('div');
+  row.className='exp-item';
+  row.innerHTML='<span>🧾 '+n+'</span><b>Bs. '+m.toFixed(2).replace('.',',')+'</b>';
+  gastosList.appendChild(row);
+  document.getElementById('gastosTotal').textContent='Bs. '+gastosTotal.toFixed(2).replace('.',',');
+  document.getElementById('gastoNombre').value='';
+  document.getElementById('gastoMonto').value='';
+});
+
+const ahorroList=document.getElementById('ahorroList');
+document.getElementById('ahorroAdd').addEventListener('click',()=>{
+  const n=document.getElementById('ahorroNombre').value.trim();
+  const m=parseFloat(document.getElementById('ahorroMonto').value);
+  if(!n||isNaN(m)||m<=0) return;
+  const row=document.createElement('div');
+  row.className='exp-item';
+  row.innerHTML='<span>🎯 '+n+'</span><b>Bs. 0,00 / '+m.toFixed(2).replace('.',',')+'</b>';
+  const bar=document.createElement('div');
+  bar.className='pbar';
+  bar.innerHTML='<i style="width:2%"></i>';
+  ahorroList.appendChild(row);
+  ahorroList.appendChild(bar);
+  document.getElementById('ahorroNombre').value='';
+  document.getElementById('ahorroMonto').value='';
+});
+
+document.getElementById('finPlan').addEventListener('click',()=>{
+  document.querySelector('.fin-tabs button[data-tab="ahorros"]').click();
+});
+
+refreshMetas();
 </script>
 </body>
 </html>
