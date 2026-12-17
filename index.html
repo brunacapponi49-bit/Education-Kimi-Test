@@ -552,7 +552,63 @@ body::after{
 .ph-card .head-icon svg{width:34px;height:34px}
 .ph-card h2{font-size:1.5rem;font-weight:800;margin-bottom:8px}
 .ph-card p{color:var(--muted);font-size:.95rem;line-height:1.6;max-width:480px;margin:0 auto 22px}
+
+/* ===================== SECCIONES ESTILO REFERENCIA ===================== */
+.panel2{display:grid;grid-template-columns:1fr 1.15fr;gap:20px;align-items:stretch}
+.view-photo{position:relative;min-height:480px}
+.view-photo>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:calc(var(--radius) - 6px)}
+.view-photo .label{position:absolute;left:16px;bottom:16px;padding:9px 22px;border-radius:999px;background:rgba(10,5,35,.82);border:1px solid var(--border);font-weight:700;font-size:.9rem}
+.inst-hero{position:relative;border-radius:16px;overflow:hidden;min-height:230px}
+.inst-hero img{width:100%;height:250px;object-fit:cover;display:block}
+.inst-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(6,2,26,.88))}
+.inst-title{position:absolute;left:24px;bottom:18px;z-index:2}
+.inst-title h3{font-size:clamp(1.4rem,2.6vw,1.9rem);text-shadow:0 0 20px rgba(34,211,238,.7)}
+.inst-title p{color:#e6e0ff;font-size:.95rem;margin-top:2px}
+.tile-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tile-btn{display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 10px;border-radius:16px;cursor:pointer;color:#fff;font-family:inherit;font-size:.88rem;font-weight:700;text-align:center;border:1px solid rgba(255,255,255,.25);box-shadow:0 8px 20px rgba(0,0,0,.4), inset 0 0 20px rgba(255,255,255,.10);transition:.25s}
+.tile-btn:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(0,0,0,.55), inset 0 0 24px rgba(255,255,255,.16)}
+.tile-btn svg{width:28px;height:28px}
+.foot-bar{margin-top:14px;padding:13px;border-radius:14px;text-align:center;font-weight:700;font-size:.92rem;background:rgba(10,5,35,.6);border:1px solid var(--border-soft)}
+.info-panel{display:none;margin-top:12px;padding:14px 16px;border-radius:16px;background:rgba(10,5,35,.72);border:1px solid var(--border);font-size:.9rem;line-height:1.55;color:#efe9ff;white-space:pre-line}
+.info-panel.show{display:block;animation:fadeIn .3s ease}
+.quiz-panel{display:none;margin-top:12px;padding:16px 18px;border-radius:16px;background:rgba(10,5,35,.72);border:1px solid var(--border)}
+.quiz-panel.show{display:block;animation:fadeIn .3s ease}
+.q-prog{height:8px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;margin-bottom:14px}
+.q-prog i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--purple));transition:width .3s}
+.q-opt{display:block;width:100%;text-align:left;padding:12px 16px;border-radius:13px;margin-top:8px;background:rgba(30,14,80,.6);border:1px solid var(--border-soft);color:#efe9ff;font-family:inherit;font-size:.9rem;cursor:pointer;transition:.2s}
+.q-opt:hover{border-color:var(--purple);background:rgba(168,85,247,.2)}
+.set-list{display:flex;flex-direction:column;gap:9px}
+.set-row{display:flex;align-items:center;gap:13px;width:100%;padding:14px 16px;border-radius:15px;cursor:pointer;background:rgba(30,14,80,.6);border:1px solid var(--border-soft);color:#efe9ff;font-family:inherit;font-size:.92rem;font-weight:600;text-align:left;transition:.25s}
+.set-row:hover{border-color:var(--border);transform:translateX(5px)}
+.set-row svg{width:19px;height:19px;color:var(--cyan);flex:none}
+.set-row .chev{margin-left:auto;color:var(--muted)}
+.set-card{padding:6px 2px}
+.set-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 2px;border-bottom:1px dashed var(--border-soft);font-size:.92rem;font-weight:600}
+.set-item:last-child{border-bottom:none}
+.switch{position:relative;width:48px;height:26px;flex:none}
+.switch input{opacity:0;width:100%;height:100%;position:absolute;cursor:pointer;z-index:2;margin:0}
+.switch i{position:absolute;inset:0;border-radius:99px;background:rgba(255,255,255,.15);border:1px solid var(--border-soft);transition:.25s}
+.switch i::after{content:'';position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.25s}
+.switch input:checked+i{background:linear-gradient(90deg,var(--cyan),var(--green));box-shadow:0 0 12px rgba(52,211,153,.5)}
+.switch input:checked+i::after{left:24px}
+.theme-dots{display:flex;gap:12px}
+.theme-dots button{width:30px;height:30px;border-radius:50%;border:2px solid transparent;cursor:pointer;transition:.2s}
+.theme-dots button.on{border-color:#fff;transform:scale(1.18);box-shadow:0 0 12px rgba(255,255,255,.5)}
+.sel{background:rgba(30,14,80,.6);border:1px solid var(--border-soft);border-radius:12px;padding:9px 14px;color:#fff;font-family:inherit;font-size:.88rem;outline:none;cursor:pointer}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(90px);z-index:99;padding:13px 26px;border-radius:999px;white-space:nowrap;background:linear-gradient(90deg,var(--purple),var(--purple-deep));color:#fff;font-weight:700;font-size:.9rem;box-shadow:0 0 24px rgba(168,85,247,.6);opacity:0;transition:.35s;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+body.light{--bg:#e9edfb;--card:rgba(255,255,255,.85);--card-solid:#f2f3fd;--border:rgba(124,58,237,.45);--border-soft:rgba(124,58,237,.2);--text:#241c54;--muted:#6b639b}
+body.light::before{background:radial-gradient(900px 500px at 85% -5%, rgba(34,211,238,.18), transparent 60%),radial-gradient(800px 600px at -10% 30%, rgba(168,85,247,.16), transparent 60%),var(--bg)}
+body.light .sidebar{background:linear-gradient(180deg, rgba(248,249,255,.96), rgba(238,240,253,.96))}
+body.light .fin-box,body.light .tab-panel,body.light .chat-input,body.light .tutor-actions button,body.light .chip,body.light .zona-btn,body.light .opt-btn,body.light .orac-btn,body.light .tema-chip,body.light .set-row,body.light .q-opt,body.light .info-panel,body.light .quiz-panel,body.light .consejo,body.light .tutor-benef,body.light .orac-quote,body.light .view-photo .label{color:#241c54;background:rgba(255,255,255,.72)}
+body.light .search,body.light .icon-btn,body.light .sel,body.light .add-row input{background:rgba(255,255,255,.75)}
+body.light .topbar{background:linear-gradient(180deg, rgba(233,237,251,.95) 70%, transparent)}
+body.light .foot-bar{background:rgba(255,255,255,.6);color:#241c54}
+body.light .inst-title p{color:#f0ecff}
+@media (max-width:1024px){.panel2{grid-template-columns:1fr}.view-photo{min-height:340px}}
+@media (max-width:720px){.tile-grid{grid-template-columns:repeat(2,1fr)}.view-photo{min-height:260px}.inst-hero img{height:170px}}
 /* ===================== RESPONSIVE ===================== */
+
 @media (max-width:1250px){
   .grid{grid-template-columns:1.4fr 1fr;gap:16px}
   .quick{grid-template-columns:repeat(5,1fr);gap:9px}
@@ -640,7 +696,7 @@ body::after{
     <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="text" placeholder="Buscar en Education..."></label>
     <div class="top-actions">
       <button class="icon-btn" data-go="view-alertas" aria-label="Notificaciones"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="dot"></span></button>
-      <button class="icon-btn" aria-label="Configuración"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87 1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1z"/></svg></button>
+      <button class="icon-btn" data-go="view-configuracion" aria-label="Configuración"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87 1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1z"/></svg></button>
       <div class="avatar" data-go="view-perfil"><img src="assets/avatar.png" alt="María" onerror="this.style.display='none'"></div>
     </div>
   </header>
@@ -884,9 +940,16 @@ body::after{
         </button>
         <div class="card estado" id="mentePanel" style="display:none">
           <div class="card-head" style="padding:10px 6px 8px">
-            <div><h2 style="font-size:1.02rem">Respiración guiada 🌬️</h2><small>3 ciclos para calmar tu mente</small></div>
+            <div><h2 style="font-size:1.05rem">Entrena tu mente 🧠</h2><small>Desafía tu inteligencia y mejora cada día</small></div>
           </div>
-          <p style="font-size:.92rem;color:#e5ddff;line-height:1.55;padding:4px 6px 10px" id="menteMsg">Presiona iniciar y sigue el ritmo: inhala 4 segundos, retén 4, exhala 4.</p>
+          <div class="tile-grid" style="grid-template-columns:repeat(4,1fr);margin:8px 4px 12px">
+            <button class="tile-btn g-purple" data-mente="acertijos" style="padding:13px 6px;font-size:.75rem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h4l1.5-2.5L11 6h3l1.5-2.5L17 6h3v4l2 1.5-2 1.5v4h-4l-1.5 2.5L13 17h-3l-1.5 2.5L7 17H4v-4l-2-1.5L4 11z"/></svg><span>Acertijos</span></button>
+            <button class="tile-btn g-blue" data-mente="sudokus" style="padding:13px 6px;font-size:.75rem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg><span>Sudokus</span></button>
+            <button class="tile-btn g-pink" data-mente="memoria" style="padding:13px 6px;font-size:.75rem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18z"/><path d="M12 4a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18z"/><path d="M12 4v14"/></svg><span>Memoria</span></button>
+            <button class="tile-btn g-amber" data-mente="logica" style="padding:13px 6px;font-size:.75rem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.8.7 1 1.5 1 2.5h6c0-1 .2-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg><span>Lógica</span></button>
+          </div>
+          <div class="info-panel" id="menteInfo">Elige un ejercicio para entrenar tu mente. 👆</div>
+          <p style="font-size:.9rem;color:#e5ddff;line-height:1.55;padding:10px 6px" id="menteMsg">🌬️ Respiración guiada: inhala 4 segundos, retén 4, exhala 4. Presiona iniciar cuando estés listo/a.</p>
           <button class="btn-primary" style="margin:0 auto;display:flex" id="menteStart">Iniciar respiración</button>
         </div>
         <button class="btn-lumi" data-go="view-lumi">Ver más consejos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
@@ -1126,11 +1189,28 @@ body::after{
     </div>
   </section>
   <section class="view" id="view-aprendizaje">
-    <div class="card ph-card">
-      <div class="head-icon g-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg></div>
-      <h2>Aprendizaje · Zona Play</h2>
-      <p>Esta sección está en construcción. Pronto encontrarás juegos educativos, retos y actividades para aprender jugando.</p>
-      <button class="btn-primary" data-go="view-inicio" style="margin:0 auto">Volver al inicio</button>
+    <div class="page-head">
+      <div class="head-icon g-pink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h4M8 10v4"/><circle cx="15.5" cy="11" r=".5" fill="currentColor"/><circle cx="18" cy="13" r=".5" fill="currentColor"/><path d="M17.3 5H6.7a4.7 4.7 0 0 0-4.6 5.6l.9 4.6a2.8 2.8 0 0 0 5 1.2L9 14.5h6l1 1.9a2.8 2.8 0 0 0 5-1.2l.9-4.6A4.7 4.7 0 0 0 17.3 5z"/></svg></div>
+      <div><h2>Zona Play</h2><small>Aprende jugando, diviértete creciendo</small></div>
+      <span class="pill pink">⭐ Tu momento de diversión</span>
+    </div>
+    <div class="panel2">
+      <div class="card view-photo">
+        <img src="assets/zona-play.png" alt="Zona Play" onerror="this.style.display='none'">
+        <div class="label">🎮 Juega, diviértete y relájate</div>
+      </div>
+      <div class="card" style="padding:22px 24px;display:flex;flex-direction:column">
+        <h3 style="font-size:1.35rem;font-weight:800">Juega, diviértete y relájate</h3>
+        <p style="color:var(--muted);font-size:.92rem;margin-top:3px">Tus momentos de diversión también cuentan</p>
+        <div class="tile-grid" style="grid-template-columns:repeat(2,1fr);margin-top:16px">
+          <button class="tile-btn g-purple" data-play="educativos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h4M8 10v4"/><circle cx="15.5" cy="11" r=".5" fill="currentColor"/><circle cx="18" cy="13" r=".5" fill="currentColor"/><path d="M17.3 5H6.7a4.7 4.7 0 0 0-4.6 5.6l.9 4.6a2.8 2.8 0 0 0 5 1.2L9 14.5h6l1 1.9a2.8 2.8 0 0 0 5-1.2l.9-4.6A4.7 4.7 0 0 0 17.3 5z"/></svg><span>Juegos Educativos</span></button>
+          <button class="tile-btn g-blue" data-play="minijuegos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h4l1.5-2.5L11 6h3l1.5-2.5L17 6h3v4l2 1.5-2 1.5v4h-4l-1.5 2.5L13 17h-3l-1.5 2.5L7 17H4v-4l-2-1.5L4 11z"/></svg><span>Minijuegos</span></button>
+          <button class="tile-btn g-amber" data-play="torneos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg><span>Torneos</span></button>
+          <button class="tile-btn g-pink" data-play="ranking"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><span>Ranking</span></button>
+        </div>
+        <div class="info-panel" id="playInfo"></div>
+        <div class="foot-bar" style="margin-top:auto">⭐ ¡Disfruta tu zona Play! ⭐</div>
+      </div>
     </div>
   </section>
   <section class="view" id="view-apoyo">
@@ -1158,19 +1238,98 @@ body::after{
     </div>
   </section>
   <section class="view" id="view-diagnostico">
-    <div class="card ph-card">
+    <div class="page-head">
       <div class="head-icon g-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4a2 2 0 0 1 6 0"/><path d="M9 10h6M9 14h6M9 18h4"/></svg></div>
-      <h2>Diagnóstico</h2>
-      <p>Esta sección está en construcción. Pronto podrás realizar diagnósticos de nivel y tests de conocimiento por materia.</p>
-      <button class="btn-primary" data-go="view-inicio" style="margin:0 auto">Volver al inicio</button>
+      <div><h2>Diagnóstico</h2><small>Evalúa tu progreso y mejora cada día</small></div>
+      <span class="pill">Conoce tus fortalezas 💪</span>
+    </div>
+    <div class="panel2">
+      <div class="card view-photo">
+        <img src="assets/diagnostico.png" alt="Diagnóstico" onerror="this.style.display='none'">
+        <div class="label">📋 Evalúa tu progreso</div>
+      </div>
+      <div class="card" style="padding:22px 24px;display:flex;flex-direction:column;gap:12px">
+        <h3 style="font-size:1.35rem;font-weight:800">Conoce tus fortalezas y áreas de mejora</h3>
+        <div class="tile-grid">
+          <button class="tile-btn g-blue" data-diag="academico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4a2 2 0 0 1 6 0"/><path d="M9 10h6M9 14h6M9 18h4"/></svg><span>Diagnóstico Académico</span></button>
+          <button class="tile-btn g-purple" data-diag="personal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-5.5 8-5.5s6.5 1.5 8 5.5"/></svg><span>Diagnóstico Personal</span></button>
+          <button class="tile-btn g-green" data-diag="resultados"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 4-5 3 3 5-7"/></svg><span>Resultados y Recomendaciones</span></button>
+        </div>
+        <div class="info-panel show" id="diagInfo">El diagnóstico mide tus hábitos de estudio, organización y bienestar para darte recomendaciones a tu medida. 👆</div>
+        <div class="quiz-panel" id="quizBox"></div>
+        <button class="btn-lumi" id="quizStart">🔍 Comienza tu diagnóstico →</button>
+      </div>
     </div>
   </section>
   <section class="view" id="view-institucional">
-    <div class="card ph-card">
+    <div class="page-head">
       <div class="head-icon g-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9 10h.01M15 10h.01M9 14h.01M15 14h.01M9 18h.01M15 18h.01"/></svg></div>
-      <h2>Institucional</h2>
-      <p>Esta sección está en construcción. Pronto encontrarás información de tu institución, reglamentos, calendario y trámites.</p>
-      <button class="btn-primary" data-go="view-inicio" style="margin:0 auto">Volver al inicio</button>
+      <div><h2>Institucional</h2><small>Vida universitaria, en un solo lugar</small></div>
+      <span class="pill">Información oficial 🏛️</span>
+    </div>
+    <div class="card" style="padding:18px 20px">
+      <div class="inst-hero">
+        <img src="assets/institucional.png" alt="Vida Universitaria" onerror="this.style.display='none'">
+        <div class="inst-title">
+          <h3>Vida Universitaria</h3>
+          <p>Información, servicios y comunicados importantes</p>
+        </div>
+      </div>
+      <div class="tile-grid" style="margin-top:16px">
+        <button class="tile-btn g-blue" data-inst="servicios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.5 3.8-5 6.5-5s5.5 1.5 6.5 5"/><circle cx="17.5" cy="9" r="2.6"/><path d="M15.5 14.6c2.8-.4 5.4 1 6.3 4.1"/></svg><span>Servicios Estudiantiles</span></button>
+        <button class="tile-btn g-purple" data-inst="comunicados"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v3l4 1 2 5h2l-1.5-5.5L21 19V5L7 10z"/><path d="M21 5a12 12 0 0 1 0 14"/></svg><span>Comunicados</span></button>
+        <button class="tile-btn g-pink" data-inst="calendario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg><span>Calendario Institucional</span></button>
+        <button class="tile-btn g-green" data-inst="normativas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg><span>Normativas</span></button>
+        <button class="tile-btn g-amber" data-inst="tramites"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Trámites Online</span></button>
+        <button class="tile-btn g-purple" data-inst="contacto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg><span>Contacto</span></button>
+      </div>
+      <div class="info-panel show" id="instInfo">Selecciona una opción de arriba para ver su información. 👆</div>
+      <div class="foot-bar">🏛️ Juntos construimos tu futuro 💜</div>
+    </div>
+  </section>
+
+  <section class="view" id="view-configuracion">
+    <div class="page-head">
+      <div class="head-icon g-purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87 1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1z"/></svg></div>
+      <div><h2>Configuración</h2><small>Personaliza tu experiencia</small></div>
+      <span class="pill purple">Ajustes de la plataforma ⚙️</span>
+    </div>
+    <div class="panel2">
+      <div class="card view-photo">
+        <img src="assets/config-gear.png" alt="Configuración" onerror="this.style.display='none'">
+        <div class="label">⚙️ Personaliza tu experiencia</div>
+      </div>
+      <div class="card" style="padding:22px 24px;display:flex;flex-direction:column;gap:14px">
+        <h3 style="font-size:1.35rem;font-weight:800">Ajusta tu cuenta y preferencias</h3>
+        <div class="set-list">
+          <button class="set-row" data-set="cuenta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-5.5 8-5.5s6.5 1.5 8 5.5"/></svg><span>Mi cuenta</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
+          <button class="set-row" data-set="notif"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span>Notificaciones</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
+          <button class="set-row" data-set="apariencia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg><span>Apariencia</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
+          <button class="set-row" data-set="privacidad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Privacidad</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
+          <button class="set-row" data-set="idioma"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg><span>Idioma</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
+          <button class="set-row" data-set="acerca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Acerca de Education</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
+        </div>
+        <div class="set-card">
+          <div class="set-item">
+            <span>🌙 Modo Oscuro</span>
+            <label class="switch"><input type="checkbox" id="cfgDark" checked><i></i></label>
+          </div>
+          <div class="set-item">
+            <span>🌐 Idioma</span>
+            <select class="sel" id="cfgLang"><option value="es" selected>Español</option><option value="en">English</option><option value="pt">Português</option></select>
+          </div>
+          <div class="set-item">
+            <span>🎨 Tema</span>
+            <div class="theme-dots">
+              <button class="on" data-theme="neon" style="background:linear-gradient(135deg,#a855f7,#7c3aed)" aria-label="Neón"></button>
+              <button data-theme="cyan" style="background:linear-gradient(135deg,#22d3ee,#0e7490)" aria-label="Cian"></button>
+              <button data-theme="pink" style="background:linear-gradient(135deg,#f472b6,#9d174d)" aria-label="Rosa"></button>
+              <button data-theme="green" style="background:linear-gradient(135deg,#34d399,#065f46)" aria-label="Verde"></button>
+            </div>
+          </div>
+        </div>
+        <button class="btn-lumi" id="saveCfg">💾 Guardar Cambios ✓</button>
+      </div>
     </div>
   </section>
 
@@ -1186,9 +1345,7 @@ overlay.addEventListener('click',()=>{sidebar.classList.remove('open');overlay.c
 
 function go(view){
   const link=document.querySelector('.nav a[data-view="'+view+'"]');
-  if(!link) return;
-  document.querySelectorAll('.nav a').forEach(x=>x.classList.remove('active'));
-  link.classList.add('active');
+  document.querySelectorAll('.nav a').forEach(x=>x.classList.toggle('active',x===link));
   document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
   const el=document.getElementById(view);
   if(el) el.classList.add('active');
@@ -1428,6 +1585,197 @@ document.getElementById('ahorroAdd').addEventListener('click',()=>{
 document.getElementById('finPlan').addEventListener('click',()=>{
   document.querySelector('.fin-tabs button[data-tab="ahorros"]').click();
 });
+
+
+// ================= TOAST =================
+const toastEl=document.createElement('div');
+toastEl.className='toast';
+document.body.appendChild(toastEl);
+let toastT=null;
+function toast(msg){
+  toastEl.textContent=msg;
+  toastEl.classList.add('show');
+  clearTimeout(toastT);
+  toastT=setTimeout(()=>toastEl.classList.remove('show'),2600);
+}
+
+// ================= INSTITUCIONAL =================
+const instData={
+ servicios:'\u{1F3DB} Servicios Estudiantiles\nGestión de becas, carnet universitario, seguro estudiantil y apoyo administrativo.\nHorario: lunes a viernes, 8:00 a.m. - 4:00 p.m.',
+ comunicados:'\u{1F4E2} Comunicados\n• Próximo viernes no hay clases por mantenimiento del campus.\n• Recuerda revisar tu correo institucional cada semana.\n• Jornada de vacunación: auditorio central, martes 10:00 a.m.',
+ calendario:'\u{1F5D3} Calendario Institucional\n• Inicio de clases: 12/01\n• Parciales: 02/03 al 13/03\n• Vacaciones: 30/03 al 05/04\n• Cierre de período: 10/07',
+ normativas:'\u{1F4C4} Normativas\n• Asistencia mínima: 75%\n• Evaluaciones según plan de estudios\n• Carnet obligatorio para biblioteca y laboratorios',
+ tramites:'\u{1F4BB} Trámites Online\nSolicitud de constancias, retiro de materias y cartas de buena conducta disponibles en el portal institucional.',
+ contacto:'\u{1F4EC} Contacto\nsecretaria@education.edu\n+58 (0212) 555-0100\nEdificio Administrativo, piso 1'
+};
+const instInfo=document.getElementById('instInfo');
+document.querySelectorAll('[data-inst]').forEach(b=>{
+  b.addEventListener('click',()=>{
+    instInfo.textContent=instData[b.dataset.inst];
+    instInfo.classList.add('show');
+  });
+});
+
+// ================= ZONA PLAY =================
+const playInfo=document.getElementById('playInfo');
+const mathQ=[
+ {q:'7 \u00D7 8 = ?',o:['54','56','63'],ok:1},
+ {q:'\u221A144 = ?',o:['10','11','12'],ok:2},
+ {q:'15% de 200 = ?',o:['20','30','45'],ok:1}
+];
+let mq=0,ms=0;
+function renderMath(){
+  if(mq>=mathQ.length){
+    playInfo.innerHTML='<b>\u{1F3AE} Resultado: '+ms+'/'+mathQ.length+'</b>\n'+(ms===3?'\u{1F31F} ¡Perfecto! Mente brillante.':ms===2?'\u{1F44F} ¡Muy bien, casi perfecto!':'\u{1F4AA} Sigue practicando, tú puedes.')+'\n\nPresiona Juegos Educativos para repetir.';
+    mq=0;ms=0;
+    return;
+  }
+  const Q=mathQ[mq];
+  let html='<b>\u{1F3AE} Mini reto matemático — Pregunta '+(mq+1)+'/'+mathQ.length+'</b>\n'+Q.q;
+  playInfo.innerHTML=html;
+  Q.o.forEach((opt,idx)=>{
+    const bt=document.createElement('button');
+    bt.className='q-opt';
+    bt.textContent=opt;
+    bt.addEventListener('click',()=>{if(idx===Q.ok)ms++;mq++;renderMath();});
+    playInfo.appendChild(bt);
+  });
+}
+const playData={
+ minijuegos:'\u{1F9E9} Acertijo del día\n"Si en una carrera adelantas al segundo, \u00BFen qu\u00E9 posici\u00F3n quedas?"\n\nRespuesta: \u00A1Segundo! \u{1F604}',
+ torneos:'\u{1F3C6} Pr\u00F3ximos torneos\n• Torneo de C\u00E1lculo — viernes 4:00 p.m.\n• Marat\u00F3n de Memoria — s\u00E1bado 10:00 a.m.\n• Quiz de Cultura General — lunes 12:00 m.',
+ ranking:'\u2B50 Ranking de la semana\n1. Mar\u00EDa G. — 2.450 pts\n2. Carlos R. — 2.180 pts\n3. Ana P. — 1.960 pts\n4. Luis M. — 1.840 pts\n5. Sof\u00EDa T. — 1.720 pts'
+};
+document.querySelectorAll('[data-play]').forEach(b=>{
+  b.addEventListener('click',()=>{
+    playInfo.classList.add('show');
+    if(b.dataset.play==='educativos'){mq=0;ms=0;renderMath();}
+    else{playInfo.textContent=playData[b.dataset.play];}
+  });
+});
+
+// ================= DIAGNÓSTICO =================
+const diagInfo=document.getElementById('diagInfo');
+const diagData={
+ academico:'\u{1F4CB} Diagnóstico Académico\nEvalúa tus hábitos de estudio, organización y desempeño por materia para detectar áreas de refuerzo.',
+ personal:'\u{1F464} Diagnóstico Personal\nConoce tu estado de ánimo, motivación y bienestar general para equilibrar tu vida universitaria.',
+ resultados:'\u{1F4C8} Resultados y Recomendaciones\nAl completar el diagnóstico recibirás un plan personalizado con consejos y recursos recomendados.'
+};
+document.querySelectorAll('[data-diag]').forEach(b=>{
+  b.addEventListener('click',()=>{
+    diagInfo.textContent=diagData[b.dataset.diag];
+    diagInfo.classList.add('show');
+  });
+});
+const quizBox=document.getElementById('quizBox');
+const quizQs=[
+ {q:'\u00BFCon qu\u00E9 frecuencia repasas tus apuntes?',o:['Casi todos los días','Solo antes de exámenes','Casi nunca']},
+ {q:'\u00BFOrganizas tu tiempo de estudio con un horario?',o:['Sí, siempre','A veces','No, improviso']},
+ {q:'\u00BFPides ayuda cuando tienes dudas?',o:['Sí, de inmediato','Cuando me atasco mucho','Prefiero intentar solo/a']},
+ {q:'\u00BFC\u00F3mo te sientes antes de un examen?',o:['Preparado/a y tranquilo/a','Nervioso/a pero manejable','Muy estresado/a']}
+];
+let qi=0,qScore=0;
+function renderQ(){
+  quizBox.innerHTML='<div class="q-prog"><i style="width:'+(qi/quizQs.length*100)+'%"></i></div><h4 style="margin-bottom:4px;font-size:1rem">'+(qi+1)+'/'+quizQs.length+' — '+quizQs[qi].q+'</h4>';
+  quizQs[qi].o.forEach((opt,idx)=>{
+    const bt=document.createElement('button');
+    bt.className='q-opt';
+    bt.textContent=opt;
+    bt.addEventListener('click',()=>{qScore+=(2-idx);qi++;if(qi<quizQs.length){renderQ();}else{renderResult();}});
+    quizBox.appendChild(bt);
+  });
+}
+function renderResult(){
+  const pct=Math.round(qScore/(quizQs.length*2)*100);
+  const msg=pct>=75
+    ?'\u{1F31F} ¡Excelente! Tienes hábitos de estudio sólidos. Mantén el ritmo y apóyate en el Tutor IA para llegar más lejos.'
+    :pct>=45
+    ?'\u{1F680} Vas por buen camino. Con pequeños ajustes en constancia y organización, tus resultados van a despegar.'
+    :'\u{1F4AA} Es un buen momento para reforzar tus hábitos: planifica sesiones cortas, repasa a diario y usa el Tutor IA como apoyo.';
+  quizBox.innerHTML='<div class="q-prog"><i style="width:100%"></i></div><h4 style="margin-bottom:8px;font-size:1rem">Resultado: '+pct+'% de hábitos saludables \u{1F4CB}</h4><p style="font-size:.9rem;line-height:1.55;color:#e5ddff">'+msg+'</p>';
+  const rb=document.createElement('button');
+  rb.className='btn-primary';
+  rb.style.cssText='margin:14px auto 0;display:flex';
+  rb.textContent='Repetir diagnóstico';
+  rb.addEventListener('click',()=>{qi=0;qScore=0;renderQ();});
+  quizBox.appendChild(rb);
+  toast('\u2705 Diagnóstico completado');
+}
+document.getElementById('quizStart').addEventListener('click',()=>{
+  qi=0;qScore=0;
+  quizBox.classList.add('show');
+  renderQ();
+  quizBox.scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+
+// ================= ZONA MENTE =================
+const menteInfo=document.getElementById('menteInfo');
+const menteData={
+ acertijos:'\u{1F9E9} Acertijo: "Tengo ciudades sin casas, ríos sin agua y montañas sin piedra. \u00BFQu\u00E9 soy?"\n\nRespuesta: \u00A1Un mapa! \u{1F5FA}',
+ sudokus:'\u{1F522} Sudokus\nEntrenan lógica y paciencia. Tip: empieza por la fila con m\u00E1s n\u00FAmeros colocados. Próximamente: sudokus interactivos aquí mismo.',
+ logica:'\u{1F4A1} Lógica: "Si todos los gatos son animales y algunos animales son negros, \u00BFtodos los gatos son negros?"\n\nNo necesariamente. \u00A1Cuidado con las conclusiones apresuradas! \u{1F913}'
+};
+function memoriaGame(){
+  const nums=Array.from({length:4},()=>Math.floor(Math.random()*9));
+  menteInfo.innerHTML='<b>\u{1F9E0} Memoria</b>\nMemoriza estos números:\n<span style="font-size:1.4rem;letter-spacing:6px;font-weight:800">'+nums.join(' ')+'</span>';
+  setTimeout(()=>{
+    menteInfo.innerHTML='<b>\u{1F9E0} Memoria</b>\n\u00BFCu\u00E1les eran los n\u00FAmeros?';
+    const row=document.createElement('div');
+    row.className='add-row';
+    row.innerHTML='<input id="memIn" maxlength="11" placeholder="Ej: 3 7 1 9"><button class="add-btn" id="memCheck">Comprobar</button>';
+    menteInfo.appendChild(row);
+    document.getElementById('memCheck').addEventListener('click',()=>{
+      const v=document.getElementById('memIn').value.replace(/\s+/g,'');
+      menteInfo.innerHTML='<b>\u{1F9E0} Memoria</b>\n'+(v===nums.join('')?'\u{1F389} ¡Exacto! Gran memoria.':'\u{1F504} Casi... los números eran: '+nums.join(' '))+'. Toca Memoria para intentar de nuevo.';
+    });
+  },2500);
+}
+document.querySelectorAll('[data-mente]').forEach(b=>{
+  b.addEventListener('click',()=>{
+    menteInfo.classList.add('show');
+    if(b.dataset.mente==='memoria'){memoriaGame();}
+    else{menteInfo.textContent=menteData[b.dataset.mente];}
+  });
+});
+
+// ================= CONFIGURACIÓN =================
+const themes={neon:['#a855f7','#7c3aed'],cyan:['#22d3ee','#0e7490'],pink:['#f472b6','#9d174d'],green:['#34d399','#065f46']};
+function applyTheme(t){
+  const v=themes[t]||themes.neon;
+  document.documentElement.style.setProperty('--purple',v[0]);
+  document.documentElement.style.setProperty('--purple-deep',v[1]);
+}
+document.querySelectorAll('.theme-dots button').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('.theme-dots button').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');
+    applyTheme(b.dataset.theme);
+  });
+});
+document.getElementById('saveCfg').addEventListener('click',()=>{
+  const dark=document.getElementById('cfgDark').checked;
+  const lang=document.getElementById('cfgLang').value;
+  const theme=(document.querySelector('.theme-dots button.on')||{}).dataset||{theme:'neon'};
+  try{localStorage.setItem('eduCfg',JSON.stringify({dark:dark,lang:lang,theme:theme.theme}));}catch(e){}
+  document.body.classList.toggle('light',!dark);
+  toast('\u2705 Cambios guardados');
+});
+document.querySelectorAll('[data-set]').forEach(b=>{
+  b.addEventListener('click',()=>{
+    if(b.dataset.set==='acerca'){toast('\u{1F393} Education v1.0 — Tu acompañamiento estudiantil \u{1F49C}');}
+    else{toast('\u{1F527} Próximamente disponible');}
+  });
+});
+try{
+  const c=JSON.parse(localStorage.getItem('eduCfg'));
+  if(c){
+    document.getElementById('cfgDark').checked=!!c.dark;
+    document.body.classList.toggle('light',!c.dark);
+    document.getElementById('cfgLang').value=c.lang||'es';
+    document.querySelectorAll('.theme-dots button').forEach(x=>x.classList.toggle('on',x.dataset.theme===(c.theme||'neon')));
+    applyTheme(c.theme||'neon');
+  }
+}catch(e){}
 
 refreshMetas();
 </script>
