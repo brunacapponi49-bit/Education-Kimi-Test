@@ -9,6 +9,276 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="theme-neon.css">
+<style>
+/* FIXES ADICIONALES PARA VISTAS COMPLETAS */
+.view { display: none; }
+.view.active { display: block; animation: fadeIn 0.38s ease both; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Placeholder cards */
+.placeholder-card {
+  max-width: 700px;
+  margin: 40px auto;
+  text-align: center;
+  padding: 50px 30px;
+}
+
+.placeholder-card .head-icon {
+  width: 70px;
+  height: 70px;
+  border-radius: 20px;
+  margin: 0 auto 18px;
+}
+
+.placeholder-card .head-icon svg {
+  width: 34px;
+  height: 34px;
+}
+
+.placeholder-card h2 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.placeholder-card p {
+  color: var(--muted);
+  font-size: .95rem;
+  line-height: 1.6;
+  max-width: 480px;
+  margin: 0 auto 22px;
+}
+
+@media (max-width: 720px) {
+  .placeholder-card {
+    margin: 20px 0;
+    padding: 30px 20px;
+    max-width: 100%;
+  }
+}
+
+/* Vista con imagen lateral */
+.split-view {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 20px;
+  align-items: stretch;
+}
+
+.split-view .image-side {
+  position: relative;
+  min-height: 480px;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.split-view .image-side img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: calc(var(--radius) - 6px);
+}
+
+.split-view .image-side .label {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  padding: 9px 22px;
+  border-radius: 999px;
+  background: rgba(10, 5, 35, 0.82);
+  border: 1px solid var(--border);
+  font-weight: 700;
+  font-size: .9rem;
+}
+
+.split-view .content-side {
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+@media (max-width: 1024px) {
+  .split-view { grid-template-columns: 1fr; }
+  .split-view .image-side { min-height: 340px; }
+}
+
+@media (max-width: 720px) {
+  .split-view .image-side { min-height: 260px; }
+}
+
+/* Grid de tiles */
+.tile-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.tile-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 10px;
+  border-radius: 16px;
+  cursor: pointer;
+  color: #fff;
+  font-family: inherit;
+  font-size: .88rem;
+  font-weight: 700;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4), inset 0 0 20px rgba(255, 255, 255, 0.1);
+  transition: all 0.25s ease;
+}
+
+.tile-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55), inset 0 0 24px rgba(255, 255, 255, 0.16);
+}
+
+.tile-btn svg { width: 28px; height: 28px; }
+
+@media (max-width: 720px) {
+  .tile-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Info panel */
+.info-panel {
+  display: none;
+  margin-top: 12px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: rgba(10, 5, 35, 0.72);
+  border: 1px solid var(--border);
+  font-size: .9rem;
+  line-height: 1.55;
+  color: #efe9ff;
+  white-space: pre-line;
+}
+
+.info-panel.show { display: block; animation: fadeIn 0.3s ease; }
+
+/* Footer bar */
+.foot-bar {
+  margin-top: 14px;
+  padding: 13px;
+  border-radius: 14px;
+  text-align: center;
+  font-weight: 700;
+  font-size: .92rem;
+  background: rgba(10, 5, 35, 0.6);
+  border: 1px solid var(--border-soft);
+}
+
+/* Hero institucional */
+.inst-hero {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  min-height: 230px;
+  margin-bottom: 16px;
+}
+
+.inst-hero img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  display: block;
+}
+
+.inst-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 30%, rgba(6, 2, 26, 0.88));
+}
+
+.inst-title {
+  position: absolute;
+  left: 24px;
+  bottom: 18px;
+  z-index: 2;
+}
+
+.inst-title h3 {
+  font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+  text-shadow: 0 0 20px rgba(34, 211, 238, 0.7);
+}
+
+.inst-title p {
+  color: #e6e0ff;
+  font-size: .95rem;
+  margin-top: 2px;
+}
+
+@media (max-width: 720px) {
+  .inst-hero img { height: 170px; }
+}
+
+/* Settings */
+.set-list { display: flex; flex-direction: column; gap: 9px; }
+
+.set-row {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 15px;
+  cursor: pointer;
+  background: rgba(30, 14, 80, 0.6);
+  border: 1px solid var(--border-soft);
+  color: #efe9ff;
+  font-family: inherit;
+  font-size: .92rem;
+  font-weight: 600;
+  text-align: left;
+  transition: all 0.25s ease;
+}
+
+.set-row:hover { border-color: var(--border); transform: translateX(5px); }
+.set-row svg { width: 19px; height: 19px; color: var(--cyan); flex: none; }
+.set-row .chev { margin-left: auto; color: var(--muted); }
+
+.switch { position: relative; width: 48px; height: 26px; flex: none; }
+.switch input { opacity: 0; width: 100%; height: 100%; position: absolute; cursor: pointer; z-index: 2; margin: 0; }
+.switch i { position: absolute; inset: 0; border-radius: 99px; background: rgba(255,255,255,0.15); border: 1px solid var(--border-soft); transition: 0.25s; }
+.switch i::after { content: ''; position: absolute; top: 2px; left: 2px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: 0.25s; }
+.switch input:checked + i { background: linear-gradient(90deg, var(--cyan), var(--green)); box-shadow: 0 0 12px rgba(52,211,153,0.5); }
+.switch input:checked + i::after { left: 24px; }
+
+.theme-dots { display: flex; gap: 12px; }
+.theme-dots button { width: 30px; height: 30px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; transition: 0.2s; }
+.theme-dots button.on { border-color: #fff; transform: scale(1.18); box-shadow: 0 0 12px rgba(255,255,255,0.5); }
+
+.sel { background: rgba(30,14,80,0.6); border: 1px solid var(--border-soft); border-radius: 12px; padding: 9px 14px; color: #fff; font-family: inherit; font-size: .88rem; outline: none; cursor: pointer; }
+
+.set-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 2px; border-bottom: 1px dashed var(--border-soft); font-size: .92rem; font-weight: 600; }
+.set-item:last-child { border-bottom: none; }
+
+/* Chat messages */
+.msg { max-width: 88%; padding: 12px 16px; border-radius: 18px; font-size: .92rem; line-height: 1.5; animation: fadeIn 0.3s ease; }
+.msg.lumi { background: rgba(76, 29, 149, 0.55); border: 1px solid var(--border); align-self: flex-start; border-bottom-left-radius: 6px; }
+.msg.user { background: linear-gradient(90deg, var(--purple), var(--purple-deep)); align-self: flex-end; border-bottom-right-radius: 6px; color: #fff; }
+
+/* Quiz */
+.q-prog { height: 8px; border-radius: 99px; background: rgba(255,255,255,0.12); overflow: hidden; margin-bottom: 14px; }
+.q-prog i { display: block; height: 100%; background: linear-gradient(90deg, var(--cyan), var(--purple)); transition: width 0.3s; }
+.q-opt { display: block; width: 100%; text-align: left; padding: 12px 16px; border-radius: 13px; margin-top: 8px; background: rgba(30,14,80,0.6); border: 1px solid var(--border-soft); color: #efe9ff; font-family: inherit; font-size: .9rem; cursor: pointer; transition: 0.2s; }
+.q-opt:hover { border-color: var(--purple); background: rgba(168,85,247,0.2); }
+
+/* Toast */
+.toast { position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%) translateY(90px); z-index: 99; padding: 13px 26px; border-radius: 999px; white-space: nowrap; background: linear-gradient(90deg, var(--purple), var(--purple-deep)); color: #fff; font-weight: 700; font-size: .9rem; box-shadow: 0 0 24px rgba(168,85,247,0.6); opacity: 0; transition: 0.35s; pointer-events: none; }
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 <body>
@@ -171,8 +441,60 @@
           </div>
           <span class="pill">Conectado →</span>
         </div>
-        <div class="fin-body" id="finResumen">
-          <!-- Se llena dinámicamente desde finance.js -->
+        <div class="fin-body">
+          <div class="fin-grid">
+            <div class="fin-box">
+              <h4>Mi economía <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></h4>
+              <div class="fin-amount">Bs. 12.580,50</div>
+              <span class="fin-up">↑ +12.5%</span>
+              <svg class="sparkline" viewBox="0 0 220 56" preserveAspectRatio="none">
+                <defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#34d399" stop-opacity=".55"/><stop offset="1" stop-color="#34d399" stop-opacity="0"/>
+                </linearGradient></defs>
+                <path d="M0 44 L20 40 40 46 60 34 80 38 100 26 120 30 140 18 160 22 180 10 200 14 220 4 V56 H0 Z" fill="url(#sg)"/>
+                <path d="M0 44 L20 40 40 46 60 34 80 38 100 26 120 30 140 18 160 22 180 10 200 14 220 4" fill="none" stroke="#34d399" stroke-width="2.4" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="fin-box">
+              <h4>Mis metas</h4>
+              <span style="font-size:.72rem;color:var(--muted)">2 de 4 completadas</span>
+              <div class="pbar"><i style="width:50%"></i></div>
+              <div style="display:flex;flex-direction:column;gap:7px;margin-top:8px;font-size:.82rem;color:#e5ddff">
+                <div>✓ Ahorrar para el semestre</div>
+                <div>✓ Comprar mi laptop</div>
+                <div>○ Viajar en vacaciones</div>
+                <div>○ Graduarme</div>
+              </div>
+            </div>
+            <div class="fin-box" style="grid-column:1/-1;display:flex;align-items:center;gap:18px;flex-wrap:wrap">
+              <div>
+                <h4>Dólar BCV</h4>
+                <div class="fin-bcv">872,39 Bs.</div>
+                <div class="fin-date">Actualizado: 06/12/2026 - 08:32 p.m.</div>
+              </div>
+              <button class="icon-btn" style="margin-left:auto" aria-label="Actualizar">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4M21 3v6h-6"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="fin-btns">
+            <button class="fin-btn" data-go="view-finanzas">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M20 7H5a2 2 0 0 1 0-4h13v4"/><path d="M20 7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5"/><circle cx="17" cy="14" r="1.2" fill="currentColor"/></svg>
+              Presupuesto
+            </button>
+            <button class="fin-btn" data-go="view-finanzas">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18l-2.3-1.5L14.4 21l-2.4-1.5L9.6 21l-2.3-1.5L5 21z"/><path d="M9 8h6M9 12h6"/></svg>
+              Gastos
+            </button>
+            <button class="fin-btn" data-go="view-finanzas">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10c1.5 0 2.5 1 2.5 2.5S20.5 15 19 15v2h-2.5l-1.5 2h-6L7.5 17H5a2 2 0 0 1-2-2v-3a6 6 0 0 1 6-6h4a6 6 0 0 1 6 4z"/><path d="M8 10h.01M16 9h.01"/></svg>
+              Ahorros
+            </button>
+            <button class="fin-btn" data-go="view-finanzas">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18"/></svg>
+              Inversiones
+            </button>
+          </div>
         </div>
       </section>
 
@@ -240,7 +562,7 @@
         <div class="orac-body">
           <img class="orac-img" src="assets/crystal-ball.png" alt="Oráculo" onerror="this.style.display='none'">
           <div class="orac-right">
-            <div class="orac-bubble">Hola, <span class="oracUserName">María</span>. ¿En qué puedo ayudarte hoy?</div>
+            <div class="orac-bubble">Hola, María. ¿En qué puedo ayudarte hoy?</div>
             <div class="orac-tools">
               <li>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 4-5 3 3 5-7"/></svg>
@@ -266,7 +588,7 @@
             </div>
             <div class="chat-input">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-              <input type="text" placeholder="Escribe tu pregunta..." id="oracQuickInput">
+              <input type="text" placeholder="Escribe tu pregunta...">
               <button class="send-btn" data-go="view-oraculo" aria-label="Enviar">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>
               </button>
@@ -374,34 +696,708 @@
     </div>
   </section>
 
-  <!-- ================= OTRAS VISTAS (PLACEHOLDERS PARA DÍA 2) ================= -->
+  <!-- ================= VISTA: PERFIL ================= -->
   <section class="view" id="view-perfil">
-    <div class="card" style="max-width:760px;margin:40px auto;text-align:center;padding:50px 30px">
-      <div class="head-icon g-purple" style="width:70px;height:70px;border-radius:20px;margin:0 auto 18px">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" style="width:34px;height:34px"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-5.5 8-5.5s6.5 1.5 8 5.5"/></svg>
+    <div class="card placeholder-card">
+      <div class="head-icon g-purple">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-5.5 8-5.5s6.5 1.5 8 5.5"/></svg>
       </div>
-      <h2 style="font-size:1.5rem;font-weight:800;margin-bottom:8px">Mi perfil</h2>
-      <p style="color:var(--muted);font-size:.95rem;line-height:1.6;max-width:480px;margin:0 auto 22px">
-        Esta sección se está cargando desde tu backend. Pronto verás tus datos, avatar y preferencias.
-      </p>
+      <h2>Mi perfil</h2>
+      <p>Esta sección se está cargando desde tu backend. Pronto podrás ver y editar tus datos, tu avatar y tus preferencias.</p>
       <button class="btn-primary" data-go="view-inicio" style="margin:0 auto">Volver al inicio</button>
     </div>
   </section>
 
-  <!-- Las demás vistas se cargan dinámicamente desde app.js -->
-  <section class="view" id="view-vida"></section>
-  <section class="view" id="view-oraculo"></section>
-  <section class="view" id="view-aprendizaje"></section>
-  <section class="view" id="view-tutor"></section>
-  <section class="view" id="view-bienestar"></section>
-  <section class="view" id="view-apoyo"></section>
-  <section class="view" id="view-finanzas"></section>
-  <section class="view" id="view-alertas"></section>
-  <section class="view" id="view-habilidades"></section>
-  <section class="view" id="view-diagnostico"></section>
-  <section class="view" id="view-institucional"></section>
-  <section class="view" id="view-lumi"></section>
-  <section class="view" id="view-configuracion"></section>
+  <!-- ================= VISTA: VIDA ACADÉMICA ================= -->
+  <section class="view" id="view-vida">
+    <div class="card placeholder-card">
+      <div class="head-icon g-blue">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>
+      </div>
+      <h2>Mi vida académica</h2>
+      <p>Aquí centralizaremos materias, horarios, evaluaciones, notas, asistencia y calendario. Pronto disponible con datos reales de tu backend.</p>
+      <button class="btn-primary" data-go="view-inicio" style="margin:0 auto">Volver al inicio</button>
+    </div>
+  </section>
+
+  <!-- ================= VISTA: ORÁCULO ================= -->
+  <section class="view" id="view-oraculo">
+    <div class="page-head">
+      <div class="head-icon g-purple">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+      </div>
+      <div>
+        <h2>Oráculo Académico</h2>
+        <small>Tu guía en el camino del conocimiento</small>
+      </div>
+      <span class="pill purple">Conecta con tu futuro ⭐</span>
+    </div>
+    <div class="split-view">
+      <div class="card image-side">
+        <img src="assets/crystal-ball.png" alt="Oráculo">
+        <div class="label">✨ Lumi — Oráculo Académico</div>
+      </div>
+      <div class="card content-side">
+        <div style="display:flex;flex-direction:column;gap:11px">
+          <button class="fin-btn" data-orac="prediccion" style="flex-direction:row;justify-content:flex-start;padding:15px 18px">
+            <div class="head-icon g-blue" style="width:46px;height:46px">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5z"/><path d="m3 12 9 5 9-5"/></svg>
+            </div>
+            <div style="text-align:left">
+              <b style="display:block">Predicción Académica</b>
+              <span style="font-size:.76rem;color:var(--muted)">Conoce tu potencial</span>
+            </div>
+          </button>
+          <button class="fin-btn" data-orac="recomendaciones" style="flex-direction:row;justify-content:flex-start;padding:15px 18px">
+            <div class="head-icon g-pink" style="width:46px;height:46px">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+            </div>
+            <div style="text-align:left">
+              <b style="display:block">Recomendaciones</b>
+              <span style="font-size:.76rem;color:var(--muted)">Personalizadas para ti</span>
+            </div>
+          </button>
+          <button class="fin-btn" data-orac="rutas" style="flex-direction:row;justify-content:flex-start;padding:15px 18px">
+            <div class="head-icon g-purple" style="width:46px;height:46px">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>
+            </div>
+            <div style="text-align:left">
+              <b style="display:block">Rutas de Aprendizaje</b>
+              <span style="font-size:.76rem;color:var(--muted)">Tu camino ideal</span>
+            </div>
+          </button>
+          <button class="fin-btn" data-orac="progreso" style="flex-direction:row;justify-content:flex-start;padding:15px 18px">
+            <div class="head-icon g-green" style="width:46px;height:46px">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 4-5 3 3 5-7"/></svg>
+            </div>
+            <div style="text-align:left">
+              <b style="display:block">Análisis de Progreso</b>
+              <span style="font-size:.76rem;color:var(--muted)">Evalúa tu avance</span>
+            </div>
+          </button>
+        </div>
+        <div class="info-panel" id="oracResult">
+          <h4 id="oracTitle" style="margin-bottom:8px"></h4>
+          <p id="oracText" style="font-size:.9rem;color:#e5ddff;line-height:1.55"></p>
+        </div>
+        <div class="foot-bar">"El conocimiento es la clave para alcanzar tus sueños"<small style="display:block;margin-top:6px;font-style:normal;color:var(--muted);font-size:.78rem">— Oráculo Académico</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= VISTA: APRENDIZAJE ================= -->
+  <section class="view" id="view-aprendizaje">
+    <div class="page-head">
+      <div class="head-icon g-pink">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h4M8 10v4"/><circle cx="15.5" cy="11" r=".5" fill="currentColor"/><circle cx="18" cy="13" r=".5" fill="currentColor"/><path d="M17.3 5H6.7a4.7 4.7 0 0 0-4.6 5.6l.9 4.6a2.8 2.8 0 0 0 5 1.2L9 14.5h6l1 1.9a2.8 2.8 0 0 0 5-1.2l.9-4.6A4.7 4.7 0 0 0 17.3 5z"/></svg>
+      </div>
+      <div>
+        <h2>Zona Play</h2>
+        <small>Aprende jugando, diviértete creciendo</small>
+      </div>
+      <span class="pill pink">⭐ Tu momento de diversión</span>
+    </div>
+    <div class="split-view">
+      <div class="card image-side">
+        <img src="assets/zona-play.png" alt="Zona Play">
+        <div class="label">🎮 Juega, diviértete y relájate</div>
+      </div>
+      <div class="card content-side">
+        <h3 style="font-size:1.35rem;font-weight:800">Juega, diviértete y relájate</h3>
+        <p style="color:var(--muted);font-size:.92rem;margin-top:3px">Tus momentos de diversión también cuentan</p>
+        <div class="tile-grid" style="grid-template-columns:repeat(2,1fr);margin-top:16px">
+          <button class="tile-btn g-purple" data-play="educativos">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h4M8 10v4"/><circle cx="15.5" cy="11" r=".5" fill="currentColor"/><circle cx="18" cy="13" r=".5" fill="currentColor"/><path d="M17.3 5H6.7a4.7 4.7 0 0 0-4.6 5.6l.9 4.6a2.8 2.8 0 0 0 5 1.2L9 14.5h6l1 1.9a2.8 2.8 0 0 0 5-1.2l.9-4.6A4.7 4.7 0 0 0 17.3 5z"/></svg>
+            <span>Juegos Educativos</span>
+          </button>
+          <button class="tile-btn g-blue" data-play="minijuegos">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h4l1.5-2.5L11 6h3l1.5-2.5L17 6h3v4l2 1.5-2 1.5v4h-4l-1.5 2.5L13 17h-3l-1.5 2.5L7 17H4v-4l-2-1.5L4 11z"/></svg>
+            <span>Minijuegos</span>
+          </button>
+          <button class="tile-btn g-amber" data-play="torneos">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg>
+            <span>Torneos</span>
+          </button>
+          <button class="tile-btn g-pink" data-play="ranking">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+            <span>Ranking</span>
+          </button>
+        </div>
+        <div class="info-panel" id="playInfo"></div>
+        <div class="foot-bar" style="margin-top:auto">⭐ ¡Disfruta tu zona Play! ⭐</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= VISTA: TUTOR IA ================= -->
+  <section class="view" id="view-tutor">
+    <div class="page-head">
+      <div class="head-icon g-purple">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+      </div>
+      <div>
+        <h2>Tutor IA</h2>
+        <small>Aprende, pregunta, avanza</small>
+      </div>
+      <span class="pill amber">Potenciado con Gemini ⭐</span>
+    </div>
+    <div class="split-view">
+      <div class="card image-side">
+        <img src="assets/robot-tutor.png" alt="Tutor IA">
+        <div style="position:absolute;left:16px;right:16px;bottom:16px;padding:15px 18px;border-radius:18px;background:rgba(10,5,35,.84);border:1px solid var(--border);backdrop-filter:blur(10px)">
+          <h4 style="font-size:.95rem;margin-bottom:8px">🎓 Aprende a tu ritmo</h4>
+          <div style="display:flex;flex-direction:column;gap:4px">
+            <div style="display:flex;gap:9px;align-items:center;font-size:.84rem;color:#e5ddff">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;color:var(--green)"><path d="m4 12.5 5 5L20 6.5"/></svg>
+              Resuelve tus dudas al instante
+            </div>
+            <div style="display:flex;gap:9px;align-items:center;font-size:.84rem;color:#e5ddff">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;color:var(--green)"><path d="m4 12.5 5 5L20 6.5"/></svg>
+              Recibe explicaciones claras
+            </div>
+            <div style="display:flex;gap:9px;align-items:center;font-size:.84rem;color:#e5ddff">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;color:var(--green)"><path d="m4 12.5 5 5L20 6.5"/></svg>
+              Crea tu plan de estudio
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card content-side">
+        <div class="msg lumi">¡Hola! 👋<br>Soy tu Tutor IA. ¿Qué tema quieres aprender hoy?</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <span class="chip">Chat</span>
+          <span class="chip">Explicaciones</span>
+          <span class="chip">Resúmen</span>
+          <span class="chip">Plan de estudio</span>
+        </div>
+        <button class="fin-btn" data-tema="Matemáticas" style="flex-direction:row;justify-content:flex-start">
+          📐 Matemáticas
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px;color:var(--amber);margin-left:auto"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
+        <button class="fin-btn" data-tema="Administración" style="flex-direction:row;justify-content:flex-start">
+          🗂️ Administración
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px;color:var(--amber);margin-left:auto"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
+        <button class="fin-btn" data-tema="Finanzas" style="flex-direction:row;justify-content:flex-start">
+          💰 Finanzas
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px;color:var(--amber);margin-left:auto"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
+        <button class="fin-btn" data-tema="Estadística" style="flex-direction:row;justify-content:flex-start">
+          📊 Estadística
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px;color:var(--amber);margin-left:auto"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
+        <div id="tutorChat" style="display:none;flex-direction:column;gap:10px;max-height:260px;overflow-y:auto;padding:6px 4px">
+          <div class="msg lumi">Perfecto. Escríbeme tu duda y la resolvemos paso a paso. 📚</div>
+        </div>
+        <div class="chat-input">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="text" id="tutorInput" placeholder="Escribe tu tema o duda...">
+          <button class="send-btn" id="tutorSend">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>
+          </button>
+        </div>
+        <button class="btn-lumi" id="tutorStart">💬 Iniciar conversación</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= VISTA: BIENESTAR ================= -->
+  <section class="view" id="view-bienestar">
+    <div class="page-head">
+      <div class="head-icon g-pink">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round"><path d="M12 21C7 16.5 3 13 3 8.7 3 5.8 5.2 4 7.5 4c1.7 0 3.2.9 4.5 2.6C13.3 4.9 14.8 4 16.5 4 18.8 4 21 5.8 21 8.7c0 4.3-4 7.8-9 12.3z"/></svg>
+      </div>
+      <div>
+        <h2>Bienestar</h2>
+        <small>Cuida tu mente, potencia tu vida</small>
+      </div>
+      <span class="pill pink">Tu bienestar también importa 💜</span>
+    </div>
+    <div class="split-view">
+      <div class="card image-side">
+        <img src="assets/bienestar-scene.png" alt="Bienestar">
+        <div style="position:absolute;left:16px;right:16px;bottom:16px;display:flex;gap:14px;align-items:center;padding:15px 18px;border-radius:18px;background:rgba(10,5,35,.82);border:1px solid var(--border);backdrop-filter:blur(10px)">
+          <img src="assets/robot-tutor.png" style="width:54px;height:54px;border-radius:14px;object-fit:cover;flex:none;border:1px solid var(--border-soft)" alt="Lumi">
+          <div style="flex:1">
+            <h4 style="font-size:.92rem;margin-bottom:3px">Consejos de Lumi</h4>
+            <p id="consejoTxt" style="font-size:.88rem;line-height:1.45;color:#efe9ff">Respira profundo. Un momento de calma también te hace más fuerte. 💜</p>
+          </div>
+          <button class="send-btn" id="consejoNext" aria-label="Otro consejo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="card content-side">
+        <div class="fin-box">
+          <div style="display:flex;align-items:center;gap:12px;padding:10px 4px;border-bottom:1px dashed var(--border-soft)">
+            <div class="head-icon g-amber" style="width:40px;height:40px;font-size:1.25rem">😊</div>
+            <label style="font-size:.9rem;font-weight:700;width:74px">Ánimo</label>
+            <input type="range" min="0" max="5" value="2" data-estado="animo" style="flex:1;accent-color:var(--purple);cursor:pointer">
+            <div style="width:46px;text-align:right;font-weight:800;font-size:1rem" id="val-animo">2/5</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;padding:10px 4px;border-bottom:1px dashed var(--border-soft)">
+            <div class="head-icon g-purple" style="width:40px;height:40px;font-size:1.25rem">⚡</div>
+            <label style="font-size:.9rem;font-weight:700;width:74px">Estrés</label>
+            <input type="range" min="0" max="5" value="4" data-estado="estres" style="flex:1;accent-color:var(--purple);cursor:pointer">
+            <div style="width:46px;text-align:right;font-weight:800;font-size:1rem" id="val-estres">4/5</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;padding:10px 4px;border-bottom:1px dashed var(--border-soft)">
+            <div class="head-icon g-blue" style="width:40px;height:40px;font-size:1.25rem">🔋</div>
+            <label style="font-size:.9rem;font-weight:700;width:74px">Energía</label>
+            <input type="range" min="0" max="5" value="1" data-estado="energia" style="flex:1;accent-color:var(--purple);cursor:pointer">
+            <div style="width:46px;text-align:right;font-weight:800;font-size:1rem" id="val-energia">1/5</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;padding:10px 4px">
+            <div class="head-icon g-pink" style="width:40px;height:40px;font-size:1.25rem">🌙</div>
+            <label style="font-size:.9rem;font-weight:700;width:74px">Sueño</label>
+            <input type="range" min="0" max="5" value="1" data-estado="sueno" style="flex:1;accent-color:var(--purple);cursor:pointer">
+            <div style="width:46px;text-align:right;font-weight:800;font-size:1rem" id="val-sueno">1/5</div>
+          </div>
+        </div>
+        <button class="fin-btn" id="zonaMenteBtn" style="flex-direction:row;justify-content:flex-start;padding:15px 18px">
+          <img src="assets/zona-mente-brain.png" style="width:48px;height:48px;border-radius:13px;object-fit:cover;border:1px solid var(--border-soft)" alt="Zona Mente">
+          <div style="text-align:left">
+            <b style="display:block">Zona Mente</b>
+            <span style="font-size:.78rem;color:var(--muted)">Entrena tu mente</span>
+          </div>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;margin-left:auto;color:var(--muted)"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
+        <div id="mentePanel" style="display:none" class="fin-box">
+          <h4 style="font-size:1.05rem;margin-bottom:8px">Entrena tu mente 🧠</h4>
+          <p style="font-size:.9rem;color:#e5ddff;line-height:1.55" id="menteMsg">🌬️ Respiración guiada: inhala 4 segundos, retén 4, exhala 4.</p>
+          <button class="btn-primary" id="menteStart" style="margin:10px auto 0;display:flex">Iniciar respiración</button>
+        </div>
+        <button class="btn-lumi" data-go="view-lumi">Ver más consejos</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= VISTA: CENTRO DE APOYO ================= -->
+  <section class="view" id="view-apoyo">
+    <div class="card placeholder-card">
+      <div class="head-icon g-green">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="2"/><rect x="17" y="14" width="4" height="6" rx="2"/></svg>
+      </div>
+      <h2>Centro de apoyo</h2>
+      <p>Esta sección está en construcción. Pronto tendrás acceso a tutoriales, preguntas frecuentes y contacto directo con soporte.</p>
+      <button class="btn-primary" data-go="view-inicio" style="margin:0 auto">Volver al inicio</button>
+    </div>
+  </section>
+
+  <!-- ================= VISTA: FINANZAS MAX ================= -->
+  <section class="view" id="view-finanzas">
+    <div class="page-head">
+      <div class="head-icon g-green">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 4-5 3 3 5-7"/></svg>
+      </div>
+      <div>
+        <h2>Finanzas MAX</h2>
+        <small>Tu economía, en tus manos</small>
+      </div>
+      <span class="pill">Conectado →</span>
+    </div>
+    <div class="card">
+      <div class="fin-grid" style="padding:16px 18px 4px">
+        <div class="fin-box">
+          <h4>Mi economía <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></h4>
+          <div class="fin-amount" id="finTotal">Bs. 12.580,50</div>
+          <span class="fin-up">↑ +12.5%</span>
+          <svg class="sparkline" viewBox="0 0 220 56" preserveAspectRatio="none">
+            <defs><linearGradient id="sg2" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#34d399" stop-opacity=".55"/><stop offset="1" stop-color="#34d399" stop-opacity="0"/>
+            </linearGradient></defs>
+            <path d="M0 44 L20 40 40 46 60 34 80 38 100 26 120 30 140 18 160 22 180 10 200 14 220 4 V56 H0 Z" fill="url(#sg2)"/>
+            <path d="M0 44 L20 40 40 46 60 34 80 38 100 26 120 30 140 18 160 22 180 10 200 14 220 4" fill="none" stroke="#34d399" stroke-width="2.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="fin-box">
+          <h4>Mis metas</h4>
+          <span style="font-size:.72rem;color:var(--muted)" id="metasCount">2 de 4 completadas</span>
+          <div class="pbar"><i id="metasBar" style="width:50%"></i></div>
+          <div id="metasList" style="margin-top:8px">
+            <div style="display:flex;align-items:center;gap:10px;padding:8px 4px;font-size:.88rem">
+              <input type="checkbox" checked data-meta style="accent-color:var(--green);width:18px;height:18px;cursor:pointer">
+              <span style="text-decoration:line-through;color:var(--muted)">Ahorrar para el semestre</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;padding:8px 4px;font-size:.88rem">
+              <input type="checkbox" checked data-meta style="accent-color:var(--green);width:18px;height:18px;cursor:pointer">
+              <span style="text-decoration:line-through;color:var(--muted)">Comprar mi laptop</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;padding:8px 4px;font-size:.88rem">
+              <input type="checkbox" data-meta style="accent-color:var(--green);width:18px;height:18px;cursor:pointer">
+              <span>Viajar en vacaciones</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;padding:8px 4px;font-size:.88rem">
+              <input type="checkbox" data-meta style="accent-color:var(--green);width:18px;height:18px;cursor:pointer">
+              <span>Graduarme</span>
+            </div>
+          </div>
+        </div>
+        <div class="fin-box" style="display:flex;align-items:center;gap:18px;flex-wrap:wrap">
+          <div>
+            <h4>Dólar BCV</h4>
+            <div class="fin-bcv" id="bcvVal">872,39 Bs.</div>
+            <div class="fin-date" id="bcvDate">Actualizado: 06/12/2026 - 08:32 p.m.</div>
+          </div>
+          <button class="icon-btn" style="margin-left:auto" id="bcvRefresh" aria-label="Actualizar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4M21 3v6h-6"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="fin-tabs" style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:10px 18px 0">
+        <button class="fin-btn on" data-tab="presupuesto" style="flex-direction:column">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M20 7H5a2 2 0 0 1 0-4h13v4"/><path d="M20 7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5"/><circle cx="17" cy="14" r="1.2" fill="currentColor"/></svg>
+          Presupuesto
+        </button>
+        <button class="fin-btn" data-tab="gastos" style="flex-direction:column">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18l-2.3-1.5L14.4 21l-2.4-1.5L9.6 21l-2.3-1.5L5 21z"/><path d="M9 8h6M9 12h6"/></svg>
+          Gastos
+        </button>
+        <button class="fin-btn" data-tab="ahorros" style="flex-direction:column">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10c1.5 0 2.5 1 2.5 2.5S20.5 15 19 15v2h-2.5l-1.5 2h-6L7.5 17H5a2 2 0 0 1-2-2v-3a6 6 0 0 1 6-6h4a6 6 0 0 1 6 4z"/><path d="M8 10h.01M16 9h.01"/></svg>
+          Ahorros
+        </button>
+        <button class="fin-btn" data-tab="inversiones" style="flex-direction:column">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18"/></svg>
+          Inversiones
+        </button>
+      </div>
+
+      <div class="info-panel show" id="tab-presupuesto" style="margin:12px 18px 18px">
+        <h4 style="margin-bottom:12px;display:flex;align-items:center;gap:8px">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" style="width:17px;height:17px;color:var(--cyan)"><path d="M20 7H5a2 2 0 0 1 0-4h13v4"/><path d="M20 7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5"/><circle cx="17" cy="14" r="1.2" fill="currentColor"/></svg>
+          Tu presupuesto del mes
+        </h4>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 4px;border-bottom:1px dashed var(--border-soft);font-size:.88rem">
+          <span>🍔 Alimentación</span>
+          <b style="color:var(--amber)">Bs. 350,00 / 500,00</b>
+        </div>
+        <div class="pbar"><i style="width:70%"></i></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 4px;border-bottom:1px dashed var(--border-soft);font-size:.88rem">
+          <span>🚌 Transporte</span>
+          <b style="color:var(--amber)">Bs. 120,00 / 200,00</b>
+        </div>
+        <div class="pbar"><i style="width:60%"></i></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 4px;border-bottom:1px dashed var(--border-soft);font-size:.88rem">
+          <span>📚 Estudios</span>
+          <b style="color:var(--amber)">Bs. 80,00 / 300,00</b>
+        </div>
+        <div class="pbar"><i style="width:27%"></i></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 4px;font-size:.88rem">
+          <span>🎉 Ocio</span>
+          <b style="color:var(--amber)">Bs. 95,00 / 150,00</b>
+        </div>
+        <div class="pbar"><i style="width:63%"></i></div>
+      </div>
+
+      <div class="info-panel" id="tab-gastos" style="margin:12px 18px 18px">
+        <h4 style="margin-bottom:12px;display:flex;align-items:center;gap:8px">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="width:17px;height:17px;color:var(--cyan)"><path d="M5 3h14v18l-2.3-1.5L14.4 21l-2.4-1.5L9.6 21l-2.3-1.5L5 21z"/><path d="M9 8h6M9 12h6"/></svg>
+          Registro de gastos — Total: <span id="gastosTotal" style="color:var(--amber)">Bs. 45,50</span>
+        </h4>
+        <div id="gastosList">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 4px;border-bottom:1px dashed var(--border-soft);font-size:.88rem">
+            <span>🚌 Transporte (guagua)</span>
+            <b style="color:var(--amber)">Bs. 25,50</b>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 4px;font-size:.88rem">
+            <span>🍩 Merienda universidad</span>
+            <b style="color:var(--amber)">Bs. 20,00</b>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:12px">
+          <input type="text" id="gastoNombre" placeholder="Concepto del gasto..." style="flex:1;background:rgba(30,14,80,.6);border:1px solid var(--border-soft);border-radius:12px;padding:10px 14px;color:#fff;font-family:inherit;font-size:.85rem;outline:none">
+          <input type="number" id="gastoMonto" placeholder="Bs." style="max-width:110px;background:rgba(30,14,80,.6);border:1px solid var(--border-soft);border-radius:12px;padding:10px 14px;color:#fff;font-family:inherit;font-size:.85rem;outline:none" min="0" step="0.01">
+          <button class="btn-primary" id="gastoAdd" style="margin:0;padding:10px 18px">Añadir</button>
+        </div>
+      </div>
+
+      <div class="info-panel" id="tab-ahorros" style="margin:12px 18px 18px">
+        <h4 style="margin-bottom:12px;display:flex;align-items:center;gap:8px">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="width:17px;height:17px;color:var(--cyan)"><path d="M19 10c1.5 0 2.5 1 2.5 2.5S20.5 15 19 15v2h-2.5l-1.5 2h-6L7.5 17H5a2 2 0 0 1-2-2v-3a6 6 0 0 1 6-6h4a6 6 0 0 1 6 4z"/><path d="M8 10h.01M16 9h.01"/></svg>
+          Tus metas de ahorro
+        </h4>
+        <div id="ahorroList">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 4px;border-bottom:1px dashed var(--border-soft);font-size:.88rem">
+            <span>💻 Laptop nueva</span>
+            <b style="color:var(--amber)">Bs. 800 / 3.500</b>
+          </div>
+          <div class="pbar"><i style="width:23%"></i></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 4px;font-size:.88rem">
+            <span>🏝️ Viaje de vacaciones</span>
+            <b style="color:var(--amber)">Bs. 150 / 2.000</b>
+          </div>
+          <div class="pbar"><i style="width:8%"></i></div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:12px">
+          <input type="text" id="ahorroNombre" placeholder="Nueva meta de ahorro..." style="flex:1;background:rgba(30,14,80,.6);border:1px solid var(--border-soft);border-radius:12px;padding:10px 14px;color:#fff;font-family:inherit;font-size:.85rem;outline:none">
+          <input type="number" id="ahorroMonto" placeholder="Bs. objetivo" style="max-width:130px;background:rgba(30,14,80,.6);border:1px solid var(--border-soft);border-radius:12px;padding:10px 14px;color:#fff;font-family:inherit;font-size:.85rem;outline:none" min="0" step="0.01">
+          <button class="btn-primary" id="ahorroAdd" style="margin:0;padding:10px 18px">Crear meta</button>
+        </div>
+      </div>
+
+      <div class="info-panel" id="tab-inversiones" style="margin:12px 18px 18px">
+        <h4 style="margin-bottom:12px;display:flex;align-items:center;gap:8px">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" style="width:17px;height:17px;color:var(--cyan)"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18"/></svg>
+          Inversiones
+        </h4>
+        <p style="font-size:.9rem;color:var(--muted);line-height:1.6">Próximamente podrás simular inversiones y ver proyectos de rendimiento. Mientras tanto, sigue alimentando tus ahorros. 📈</p>
+      </div>
+
+      <div style="margin:4px 18px 18px">
+        <button class="btn-lumi" id="finPlan">Planifica hoy, cumple mañana 💪</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= VISTA: ALERTAS ================= -->
+  <section class="view" id="view-alertas">
+    <div class="card placeholder-card">
+      <div class="head-icon g-pink">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+      </div>
+      <h2>Alertas</h2>
+      <p>Esta sección está en construcción. Pronto verás aquí tus notificaciones: entregas próximas, eventos y recordatorios importantes.</p>
+      <button class="btn-primary" data-go="view-inicio" style="margin:0 auto">Volver al inicio</button>
+    </div>
+  </section>
+
+  <!-- ================= VISTA: HABILIDADES ================= -->
+  <section class="view" id="view-habilidades">
+    <div class="card placeholder-card">
+      <div class="head-icon g-purple">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-2 7 5.5-3 5.5 3-2-7"/></svg>
+      </div>
+      <h2>Habilidades</h2>
+      <p>Esta sección está en construcción. Pronto podrás evaluar y desarrollar tus habilidades blandas y técnicas.</p>
+      <button class="btn-primary" data-go="view-inicio" style="margin:0 auto">Volver al inicio</button>
+    </div>
+  </section>
+
+  <!-- ================= VISTA: DIAGNÓSTICO ================= -->
+  <section class="view" id="view-diagnostico">
+    <div class="page-head">
+      <div class="head-icon g-blue">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4a2 2 0 0 1 6 0"/><path d="M9 10h6M9 14h6M9 18h4"/></svg>
+      </div>
+      <div>
+        <h2>Diagnóstico</h2>
+        <small>Evalúa tu progreso y mejora cada día</small>
+      </div>
+      <span class="pill">Conoce tus fortalezas 💪</span>
+    </div>
+    <div class="split-view">
+      <div class="card image-side">
+        <img src="assets/diagnostico.png" alt="Diagnóstico">
+        <div class="label">📋 Evalúa tu progreso</div>
+      </div>
+      <div class="card content-side">
+        <h3 style="font-size:1.35rem;font-weight:800">Conoce tus fortalezas y áreas de mejora</h3>
+        <div class="tile-grid">
+          <button class="tile-btn g-blue" data-diag="academico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4a2 2 0 0 1 6 0"/><path d="M9 10h6M9 14h6M9 18h4"/></svg>
+            <span>Diagnóstico Académico</span>
+          </button>
+          <button class="tile-btn g-purple" data-diag="personal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-5.5 8-5.5s6.5 1.5 8 5.5"/></svg>
+            <span>Diagnóstico Personal</span>
+          </button>
+          <button class="tile-btn g-green" data-diag="resultados">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 4-5 3 3 5-7"/></svg>
+            <span>Resultados y Recomendaciones</span>
+          </button>
+        </div>
+        <div class="info-panel show" id="diagInfo">El diagnóstico mide tus hábitos de estudio, organización y bienestar para darte recomendaciones a tu medida. 👆</div>
+        <div class="info-panel" id="quizBox"></div>
+        <button class="btn-lumi" id="quizStart">🔍 Comienza tu diagnóstico →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= VISTA: INSTITUCIONAL ================= -->
+  <section class="view" id="view-institucional">
+    <div class="page-head">
+      <div class="head-icon g-amber">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9 10h.01M15 10h.01M9 14h.01M15 14h.01M9 18h.01M15 18h.01"/></svg>
+      </div>
+      <div>
+        <h2>Institucional</h2>
+        <small>Vida universitaria, en un solo lugar</small>
+      </div>
+      <span class="pill">Información oficial 🏛️</span>
+    </div>
+    <div class="card" style="padding:18px 20px">
+      <div class="inst-hero">
+        <img src="assets/institucional.png" alt="Vida Universitaria">
+        <div class="inst-title">
+          <h3>Vida Universitaria</h3>
+          <p>Información, servicios y comunicados importantes</p>
+        </div>
+      </div>
+      <div class="tile-grid">
+        <button class="tile-btn g-blue" data-inst="servicios">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.5 3.8-5 6.5-5s5.5 1.5 6.5 5"/><circle cx="17.5" cy="9" r="2.6"/><path d="M15.5 14.6c2.8-.4 5.4 1 6.3 4.1"/></svg>
+          <span>Servicios Estudiantiles</span>
+        </button>
+        <button class="tile-btn g-purple" data-inst="comunicados">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v3l4 1 2 5h2l-1.5-5.5L21 19V5L7 10z"/><path d="M21 5a12 12 0 0 1 0 14"/></svg>
+          <span>Comunicados</span>
+        </button>
+        <button class="tile-btn g-pink" data-inst="calendario">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+          <span>Calendario Institucional</span>
+        </button>
+        <button class="tile-btn g-green" data-inst="normativas">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>
+          <span>Normativas</span>
+        </button>
+        <button class="tile-btn g-amber" data-inst="tramites">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          <span>Trámites Online</span>
+        </button>
+        <button class="tile-btn g-purple" data-inst="contacto">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>
+          <span>Contacto</span>
+        </button>
+      </div>
+      <div class="info-panel show" id="instInfo">Selecciona una opción de arriba para ver su información. 👆</div>
+      <div class="foot-bar">🏛️ Juntos construimos tu futuro 💜</div>
+    </div>
+  </section>
+
+  <!-- ================= VISTA: LUMI ================= -->
+  <section class="view" id="view-lumi">
+    <div class="page-head">
+      <div class="head-icon g-purple">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round"><path d="M12 21C7 16.5 3 13 3 8.7 3 5.8 5.2 4 7.5 4c1.7 0 3.2.9 4.5 2.6C13.3 4.9 14.8 4 16.5 4 18.8 4 21 5.8 21 8.7c0 4.3-4 7.8-9 12.3z"/></svg>
+      </div>
+      <div>
+        <h2>Lumi</h2>
+        <small>Tu asistente virtual 24/7</small>
+      </div>
+      <span class="pill pink">Siempre contigo 💜</span>
+    </div>
+    <div class="split-view">
+      <div class="card image-side">
+        <img src="assets/lumi.png" alt="Lumi">
+        <div class="label">💜 Lumi — En línea</div>
+      </div>
+      <div class="card content-side">
+        <div id="lumiChat" style="display:flex;flex-direction:column;gap:12px;max-height:400px;overflow-y:auto">
+          <div class="msg lumi">¡Hola! Soy Lumi 💜<br>Estoy aquí para ayudarte. ¿Qué quieres hacer hoy?</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:9px">
+          <button class="fin-btn" data-lumi="dudas" style="flex-direction:row;justify-content:flex-start">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;color:var(--cyan)"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>
+            Resolver dudas académicas
+          </button>
+          <button class="fin-btn" data-lumi="bienestar" style="flex-direction:row;justify-content:flex-start">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" style="width:20px;height:20px;color:var(--pink)"><path d="M12 21C7 16.5 3 13 3 8.7 3 5.8 5.2 4 7.5 4c1.7 0 3.2.9 4.5 2.6C13.3 4.9 14.8 4 16.5 4 18.8 4 21 5.8 21 8.7c0 4.3-4 7.8-9 12.3z"/></svg>
+            Mi bienestar
+          </button>
+          <button class="fin-btn" data-lumi="finanzas" style="flex-direction:row;justify-content:flex-start">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" style="width:20px;height:20px;color:var(--green)"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.5c-.7-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 2.9 6 1.4 6 4.3 0 1.3-1.3 2.2-3 2.2-1.3 0-2.3-.5-3-1.5"/></svg>
+            Ayuda con Finanzas MAX
+          </button>
+          <button class="fin-btn" data-lumi="jugar" style="flex-direction:row;justify-content:flex-start">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;color:var(--amber)"><path d="M6 12h4M8 10v4"/><circle cx="15.5" cy="11" r=".5" fill="currentColor"/><circle cx="18" cy="13" r=".5" fill="currentColor"/><path d="M17.3 5H6.7a4.7 4.7 0 0 0-4.6 5.6l.9 4.6a2.8 2.8 0 0 0 5 1.2L9 14.5h6l1 1.9a2.8 2.8 0 0 0 5-1.2l.9-4.6A4.7 4.7 0 0 0 17.3 5z"/></svg>
+            Jugar en Zona Play
+          </button>
+          <button class="fin-btn" data-lumi="conversar" style="flex-direction:row;justify-content:flex-start">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;color:var(--purple)"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            Conversar un rato
+          </button>
+        </div>
+        <div class="chat-input">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" style="width:19px;height:19px;color:var(--muted)"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/></svg>
+          <input type="text" id="lumiInput" placeholder="Escribe tu mensaje...">
+          <button class="send-btn" id="lumiSend">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:17px;height:17px"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= VISTA: CONFIGURACIÓN ================= -->
+  <section class="view" id="view-configuracion">
+    <div class="page-head">
+      <div class="head-icon g-purple">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87 1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1z"/></svg>
+      </div>
+      <div>
+        <h2>Configuración</h2>
+        <small>Personaliza tu experiencia</small>
+      </div>
+      <span class="pill purple">Ajustes de la plataforma ⚙️</span>
+    </div>
+    <div class="split-view">
+      <div class="card image-side">
+        <img src="assets/config-gear.png" alt="Configuración">
+        <div class="label">⚙️ Personaliza tu experiencia</div>
+      </div>
+      <div class="card content-side">
+        <h3 style="font-size:1.35rem;font-weight:800">Ajusta tu cuenta y preferencias</h3>
+        <div class="set-list">
+          <button class="set-row" data-set="cuenta">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-5.5 8-5.5s6.5 1.5 8 5.5"/></svg>
+            <span>Mi cuenta</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="chev"><path d="m9 6 6 6-6 6"/></svg>
+          </button>
+          <button class="set-row" data-set="notif">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+            <span>Notificaciones</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="chev"><path d="m9 6 6 6-6 6"/></svg>
+          </button>
+          <button class="set-row" data-set="apariencia">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+            <span>Apariencia</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="chev"><path d="m9 6 6 6-6 6"/></svg>
+          </button>
+          <button class="set-row" data-set="privacidad">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            <span>Privacidad</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="chev"><path d="m9 6 6 6-6 6"/></svg>
+          </button>
+          <button class="set-row" data-set="idioma">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>
+            <span>Idioma</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="chev"><path d="m9 6 6 6-6 6"/></svg>
+          </button>
+          <button class="set-row" data-set="acerca">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+            <span>Acerca de Education</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="chev"><path d="m9 6 6 6-6 6"/></svg>
+          </button>
+        </div>
+        <div class="fin-box" style="margin-top:14px">
+          <div class="set-item">
+            <span>🌙 Modo Oscuro</span>
+            <label class="switch"><input type="checkbox" id="cfgDark" checked><i></i></label>
+          </div>
+          <div class="set-item">
+            <span>🌐 Idioma</span>
+            <select class="sel" id="cfgLang">
+              <option value="es" selected>Español</option>
+              <option value="en">English</option>
+              <option value="pt">Português</option>
+            </select>
+          </div>
+          <div class="set-item">
+            <span>🎨 Tema</span>
+            <div class="theme-dots">
+              <button class="on" data-theme="neon" style="background:linear-gradient(135deg,#a855f7,#7c3aed)" aria-label="Neón"></button>
+              <button data-theme="cyan" style="background:linear-gradient(135deg,#22d3ee,#0e7490)" aria-label="Cian"></button>
+              <button data-theme="pink" style="background:linear-gradient(135deg,#f472b6,#9d174d)" aria-label="Rosa"></button>
+              <button data-theme="green" style="background:linear-gradient(135deg,#34d399,#065f46)" aria-label="Verde"></button>
+            </div>
+          </div>
+        </div>
+        <button class="btn-lumi" id="saveCfg">💾 Guardar Cambios ✓</button>
+      </div>
+    </div>
+  </section>
 </div>
 
 <!-- ============ SCRIPTS ============ -->
@@ -413,7 +1409,7 @@
 <script src="theme.js"></script>
 <script src="schedule.js"></script>
 <script>
-// Navegación SPA básica
+// Navegación SPA
 const sidebar = document.getElementById('sidebar');
 const overlay = document.getElementById('overlay');
 const menuBtn = document.getElementById('menuBtn');
@@ -429,11 +1425,9 @@ overlay?.addEventListener('click', () => {
 });
 
 function go(viewId) {
-  // Actualizar nav
   document.querySelectorAll('.nav-item').forEach(item => {
     item.classList.toggle('active', item.dataset.view === viewId);
   });
-  // Actualizar vistas
   document.querySelectorAll('.view').forEach(v => {
     v.classList.remove('active');
   });
@@ -442,12 +1436,10 @@ function go(viewId) {
     target.classList.add('active');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
-  // Cerrar menú móvil
   sidebar.classList.remove('open');
   overlay.classList.remove('show');
 }
 
-// Click en nav items
 document.querySelectorAll('.nav-item').forEach(item => {
   item.addEventListener('click', (e) => {
     e.preventDefault();
@@ -455,21 +1447,249 @@ document.querySelectorAll('.nav-item').forEach(item => {
   });
 });
 
-// Click en botones con data-go
 document.querySelectorAll('[data-go]').forEach(btn => {
   btn.addEventListener('click', () => {
     go(btn.dataset.go);
   });
 });
 
-// Actualizar nombre de usuario si está disponible
+// Actualizar nombre de usuario
 if (typeof user !== 'undefined' && user?.name) {
   const firstName = user.name.split(' ')[0];
   document.getElementById('userName').textContent = firstName;
-  document.querySelectorAll('.oracUserName').forEach(el => {
-    el.textContent = firstName;
+}
+
+// Toast
+const toastEl = document.createElement('div');
+toastEl.className = 'toast';
+document.body.appendChild(toastEl);
+let toastT = null;
+function toast(msg) {
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(toastT);
+  toastT = setTimeout(() => toastEl.classList.remove('show'), 2600);
+}
+
+// Oráculo
+const oracData = {
+  prediccion: { t: '🔮 Predicción Académica', x: 'Con tu constancia actual, proyectamos que cerrarás el semestre con un índice entre 16 y 18 puntos. Tus fortalezas están en materias prácticas; enfócate en reforzar la teoría y llegarás más lejos de lo que imaginas.' },
+  recomendaciones: { t: '⭐ Recomendaciones Personalizadas', x: '1. Dedica 30 minutos diarios a repaso activo.\n2. Usa el Tutor IA para resolver dudas antes de que se acumulen.\n3. Descansa bien la noche antes de cada evaluación.\n4. Revisa Finanzas MAX cada semana para mantener tu economía estable.' },
+  rutas: { t: '🧭 Ruta de Aprendizaje', x: 'Tu camino ideal: fundamentos sólidos → práctica constante → evaluación y retroalimentación. Te sugerimos completar primero los temas base de tu trimestre y luego avanzar hacia los temas proyectados del siguiente período.' },
+  progreso: { t: '📈 Análisis de Progreso', x: 'Este período muestra un avance del 68% del plan. Vas al día en la mayoría de las materias, con 2 entregas próximas. Mantén este ritmo: la constancia que llevas es tu mejor aliada.' }
+};
+
+document.querySelectorAll('[data-orac]').forEach(b => {
+  b.addEventListener('click', () => {
+    const r = oracData[b.dataset.orac];
+    const box = document.getElementById('oracResult');
+    document.getElementById('oracTitle').textContent = r.t;
+    document.getElementById('oracText').innerText = r.x;
+    box.classList.add('show');
+  });
+});
+
+// Lumi Chat
+const lumiChat = document.getElementById('lumiChat');
+const lumiInput = document.getElementById('lumiInput');
+const lumiAnswers = {
+  dudas: '¡Claro! Cuéntame qué materia te preocupa y lo vemos juntas paso a paso. 📚',
+  bienestar: 'Tu bienestar es lo primero. ¿Cómo te sientes hoy? Mientras tanto, prueba la respiración guiada en Bienestar. 🌿',
+  finanzas: 'Vamos a ordenar tus finanzas. Revisa la pestaña Gastos en Finanzas MAX y anota todo lo que gastes hoy. 💰',
+  jugar: '¡Me encanta! Ve a Zona Play y retemos la mente un rato. 🎮',
+  conversar: 'Siempre estoy aquí para ti. Cuéntame, ¿cómo va tu día? 💜'
+};
+
+function lumiAdd(text, who) {
+  const d = document.createElement('div');
+  d.className = 'msg ' + who;
+  d.textContent = text;
+  lumiChat.appendChild(d);
+  lumiChat.scrollTop = lumiChat.scrollHeight;
+}
+
+function lumiReply(text) {
+  const t = text.toLowerCase();
+  if (t.includes('triste') || t.includes('mal') || t.includes('sola') || t.includes('solo') || t.includes('ansios'))
+    return 'Lamento que te sientas así. Recuerda que es válido tener días difíciles. Estoy contigo, ¿quieres que hablemos de ello? 💜';
+  if (t.includes('examen') || t.includes('prueba') || t.includes('estudiar'))
+    return '¿Tienes examen próximo? Te recomiendo repartir el estudio en sesiones cortas de 25 minutos con descansos. ¿Quieres que te arme un plan? 📖';
+  if (t.includes('dormir') || t.includes('sueño') || t.includes('cansad'))
+    return 'El descanso es clave. Intenta apagar pantallas 30 min antes de dormir y mantén horarios regulares. 🌙';
+  if (t.includes('gracias'))
+    return '¡De nada! Para eso estoy. Siempre a tu lado. 💜';
+  if (t.includes('hola'))
+    return '¡Hola! Qué alegría escucharte. ¿En qué te ayudo hoy? 😊';
+  return 'Entendido. Te escucho con atención, cuéntame un poco más y lo resolvemos juntas. 💜';
+}
+
+function lumiSend() {
+  const t = lumiInput.value.trim();
+  if (!t) return;
+  lumiAdd(t, 'user');
+  lumiInput.value = '';
+  setTimeout(() => lumiAdd(lumiReply(t), 'lumi'), 600);
+}
+
+document.getElementById('lumiSend')?.addEventListener('click', lumiSend);
+lumiInput?.addEventListener('keydown', e => { if (e.key === 'Enter') lumiSend(); });
+
+document.querySelectorAll('[data-lumi]').forEach(b => {
+  b.addEventListener('click', () => {
+    lumiAdd(b.textContent.trim(), 'user');
+    setTimeout(() => lumiAdd(lumiAnswers[b.dataset.lumi], 'lumi'), 600);
+  });
+});
+
+// Finanzas - Tabs
+document.querySelectorAll('.fin-tabs button').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('.fin-tabs button').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('show'));
+    const p = document.getElementById('tab-' + b.dataset.tab);
+    if (p) p.classList.add('show');
+  });
+});
+
+// BCV Refresh
+let bcv = 872.39;
+document.getElementById('bcvRefresh')?.addEventListener('click', () => {
+  bcv = bcv + (Math.random() * 4 - 1.5);
+  document.getElementById('bcvVal').textContent = bcv.toFixed(2).replace('.', ',') + ' Bs.';
+  const n = new Date();
+  const f = n.toLocaleDateString('es-VE', { day: '2-digit', month: '2-digit', year: 'numeric' });
+  const h = n.toLocaleTimeString('es-VE', { hour: '2-digit', minute: '2-digit' });
+  document.getElementById('bcvDate').textContent = 'Actualizado: ' + f + ' - ' + h;
+  toast('✅ Tasa actualizada');
+});
+
+// Configuración
+document.getElementById('saveCfg')?.addEventListener('click', () => {
+  const dark = document.getElementById('cfgDark').checked;
+  const lang = document.getElementById('cfgLang').value;
+  const theme = (document.querySelector('.theme-dots button.on') || {}).dataset || { theme: 'neon' };
+  try { localStorage.setItem('eduCfg', JSON.stringify({ dark: dark, lang: lang, theme: theme.theme })); } catch (e) {}
+  document.body.classList.toggle('light', !dark);
+  toast('✅ Cambios guardados');
+});
+
+// Diagnóstico
+const quizBox = document.getElementById('quizBox');
+const quizQs = [
+  { q: '¿Con qué frecuencia repasas tus apuntes?', o: ['Casi todos los días', 'Solo antes de exámenes', 'Casi nunca'] },
+  { q: '¿Organizas tu tiempo de estudio con un horario?', o: ['Sí, siempre', 'A veces', 'No, improviso'] },
+  { q: '¿Pides ayuda cuando tienes dudas?', o: ['Sí, de inmediato', 'Cuando me atasco mucho', 'Prefiero intentar solo/a'] },
+  { q: '¿Cómo te sientes antes de un examen?', o: ['Preparado/a y tranquilo/a', 'Nervioso/a pero manejable', 'Muy estresado/a'] }
+];
+let qi = 0, qScore = 0;
+
+function renderQ() {
+  quizBox.innerHTML = '<div class="q-prog"><i style="width:' + (qi / quizQs.length * 100) + '%"></i></div><h4 style="margin-bottom:4px;font-size:1rem">' + (qi + 1) + '/' + quizQs.length + ' — ' + quizQs[qi].q + '</h4>';
+  quizQs[qi].o.forEach((opt, idx) => {
+    const bt = document.createElement('button');
+    bt.className = 'q-opt';
+    bt.textContent = opt;
+    bt.addEventListener('click', () => { qScore += (2 - idx); qi++; if (qi < quizQs.length) { renderQ(); } else { renderResult(); } });
+    quizBox.appendChild(bt);
   });
 }
+
+function renderResult() {
+  const pct = Math.round(qScore / (quizQs.length * 2) * 100);
+  const msg = pct >= 75
+    ? '🌟 ¡Excelente! Tienes hábitos de estudio sólidos. Mantén el ritmo y apóyate en el Tutor IA para llegar más lejos.'
+    : pct >= 45
+    ? '🚀 Vas por buen camino. Con pequeños ajustes en constancia y organización, tus resultados van a despegar.'
+    : '💪 Es un buen momento para reforzar tus hábitos: planifica sesiones cortas, repasa a diario y usa el Tutor IA como apoyo.';
+  quizBox.innerHTML = '<div class="q-prog"><i style="width:100%"></i></div><h4 style="margin-bottom:8px;font-size:1rem">Resultado: ' + pct + '% de hábitos saludables 📋</h4><p style="font-size:.9rem;line-height:1.55;color:#e5ddff">' + msg + '</p>';
+  const rb = document.createElement('button');
+  rb.className = 'btn-primary';
+  rb.style.cssText = 'margin:14px auto 0;display:flex';
+  rb.textContent = 'Repetir diagnóstico';
+  rb.addEventListener('click', () => { qi = 0; qScore = 0; renderQ(); });
+  quizBox.appendChild(rb);
+  toast('✅ Diagnóstico completado');
+}
+
+document.getElementById('quizStart')?.addEventListener('click', () => {
+  qi = 0; qScore = 0;
+  quizBox.classList.add('show');
+  renderQ();
+  quizBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+});
+
+// Institucional
+const instData = {
+  servicios: '🏛️ Servicios Estudiantiles\nGestión de becas, carnet universitario, seguro estudiantil y apoyo administrativo.\nHorario: lunes a viernes, 8:00 a.m. - 4:00 p.m.',
+  comunicados: '📢 Comunicados\n• Próximo viernes no hay clases por mantenimiento del campus.\n• Recuerda revisar tu correo institucional cada semana.\n• Jornada de vacunación: auditorio central, martes 10:00 a.m.',
+  calendario: '🗓️ Calendario Institucional\n• Inicio de clases: 12/01\n• Parciales: 02/03 al 13/03\n• Vacaciones: 30/03 al 05/04\n• Cierre de período: 10/07',
+  normativas: '📄 Normativas\n• Asistencia mínima: 75%\n• Evaluaciones según plan de estudios\n• Carnet obligatorio para biblioteca y laboratorios',
+  tramites: '💻 Trámites Online\nSolicitud de constancias, retiro de materias y cartas de buena conducta disponibles en el portal institucional.',
+  contacto: '📬 Contacto\nsecretaria@education.edu\n+58 (0212) 555-0100\nEdificio Administrativo, piso 1'
+};
+
+const instInfo = document.getElementById('instInfo');
+document.querySelectorAll('[data-inst]').forEach(b => {
+  b.addEventListener('click', () => {
+    instInfo.textContent = instData[b.dataset.inst];
+    instInfo.classList.add('show');
+  });
+});
+
+// Bienestar - Sliders
+document.querySelectorAll('[data-estado]').forEach(r => {
+  r.addEventListener('input', () => {
+    const v = id => parseInt(document.querySelector('[data-estado="' + id + '"]').value, 10);
+    document.getElementById('val-animo').textContent = v('animo') + '/5';
+    document.getElementById('val-estres').textContent = v('estres') + '/5';
+    document.getElementById('val-energia').textContent = v('energia') + '/5';
+    document.getElementById('val-sueno').textContent = v('sueno') + '/5';
+  });
+});
+
+// Consejos
+const consejos = [
+  'Respira profundo. Un momento de calma también te hace más fuerte. 💜',
+  'Pequeños descansos entre estudio y estudio mejoran tu memoria. ¡Pruébalo hoy! 🌿',
+  'Dormir bien no es perder tiempo: es recargar tu superpoder. 🌙',
+  'Habla con alguien de confianza cuando algo te pese. Compartir alivia. 🤗',
+  'Haz una pausa, toma agua y estira el cuerpo. Tu mente te lo agradece. 💧',
+  'No eres tus notas: eres tu esfuerzo, y eso vale mucho más. ⭐'
+];
+let consejoIdx = 0;
+document.getElementById('consejoNext')?.addEventListener('click', () => {
+  consejoIdx = (consejoIdx + 1) % consejos.length;
+  document.getElementById('consejoTxt').textContent = consejos[consejoIdx];
+});
+
+// Zona Mente
+document.getElementById('zonaMenteBtn')?.addEventListener('click', () => {
+  const panel = document.getElementById('mentePanel');
+  panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
+});
+
+let respirando = false;
+document.getElementById('menteStart')?.addEventListener('click', function() {
+  if (respirando) return;
+  respirando = true;
+  const msg = document.getElementById('menteMsg');
+  const fases = ['Inhala... 🌬️', 'Retén... ✨', 'Exhala... 🍃'];
+  let ciclo = 0;
+  msg.textContent = fases[0];
+  const iv = setInterval(() => {
+    ciclo++;
+    if (ciclo >= 9) {
+      clearInterval(iv);
+      msg.textContent = '¡Muy bien! Completaste la sesión. ¿Cómo te sientes? 💜';
+      this.textContent = 'Iniciar respiración';
+      respirando = false;
+      return;
+    }
+    msg.textContent = fases[ciclo % 3];
+  }, 4000);
+  this.textContent = 'Respirando...';
+});
 </script>
 </body>
 </html>
